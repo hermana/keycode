@@ -54,9 +54,25 @@ The study tasks are in [study-tasks/five-days-of-fixing-games](keycrop/study-tas
 | 4 | `day-four` | Royal Game of Ur, Sliding Tile |
 | 5 | `day-five` | Tower of Hanoi, 2048 |
 
-### Before you start
+### Before you start: install Python
 
-You need [Python 3](https://www.python.org/downloads/) installed to run the games. Open a terminal (you can do this using CTRL+\` or by selecting Terminal->New Terminal) and check whether python is installed with `python --version` or `python3 --version`.
+You need Python 3 installed to run the games.
+
+**Check whether you already have it.** In VSCode, open a terminal with `` CTRL+` `` (Windows/Linux) or `` CMD+` `` (Mac), or by selecting **Terminal > New Terminal**. Then run:
+
+```
+python --version
+```
+
+If that doesn't work, try `python3 --version`. If either command prints `Python 3.x.x`, you're all set and can skip to the next section.
+
+**If you don't have it, install it for your operating system:**
+
+- **Windows:** Download the installer from [python.org/downloads/windows](https://www.python.org/downloads/windows/). When you run it, tick **Add python.exe to PATH** on the first screen.
+- **Mac:** Download the installer from [python.org/downloads/macos](https://www.python.org/downloads/macos/).
+- **Linux:** Python 3 is usually already installed. If not, install it with your distribution's package manager (e.g. `sudo apt install python3` on Ubuntu/Debian). See the [Python docs for Unix platforms](https://docs.python.org/3/using/unix.html) for more details.
+
+After installing, close and reopen VSCode, then run the version check again to confirm it worked.
 
 ### Completing a day's tasks
 
