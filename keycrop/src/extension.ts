@@ -70,7 +70,8 @@ function showSpeciesPicker(key: string): void {
   greenhouse.postMessage({
     action: 'choose_species',
     key,
-    options: buildSpeciesOptions(game.playerMoney)
+    options: buildSpeciesOptions(game.playerMoney),
+    previouslyHarvested: game.hasHarvested(key)
   });
 }
 
@@ -191,6 +192,7 @@ export class GreenhouseWebViewProvider extends BaseWebViewProvider {
         case 'harvested': {
           const harvest = this.game.harvest(message.key);
           if (harvest) {
+            this.game.save();
             inventory.postMessage({
               action: 'load_harvested',
               species: harvest.species,

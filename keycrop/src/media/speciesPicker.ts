@@ -39,10 +39,13 @@ export class SpeciesPicker {
     });
   }
 
-  show(key: string, options: SpeciesOption[]): void {
+  show(key: string, options: SpeciesOption[], previouslyHarvested = false): void {
     this.key = key;
     const capitalKey = KEY_MAP.find(k => k.command === key)?.capital_key ?? key;
-    this.title.textContent = `You used a new hotkey: ${capitalKey}`;
+    // Only a hotkey that has never been harvested counts as new
+    this.title.textContent = previouslyHarvested
+      ? `Replant ${capitalKey}`
+      : `You used a new hotkey: ${capitalKey}`;
     this.list.innerHTML = '';
 
     let sawLocked = false;

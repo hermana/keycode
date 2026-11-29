@@ -36,7 +36,7 @@ export type ToWebviewMessage =
   | { action: 'load_cooked'; recipeKey: string; count: number }
   | { action: 'load_collection'; recipeKeys: string[] }
   | { action: 'load_money'; amount: number }
-  | { action: 'choose_species'; key: string; options: SpeciesOption[] }
+  | { action: 'choose_species'; key: string; options: SpeciesOption[]; previouslyHarvested: boolean }
   | { action: 'update_counts'; counts: Record<string, number> };
 
 /** Webview → extension */

@@ -109,7 +109,7 @@ window.addEventListener('message', (event: MessageEvent) => {
       updateMoneyDisplay();
       break;
     case 'choose_species':
-      speciesPicker.show(message.key, message.options);
+      speciesPicker.show(message.key, message.options, message.previouslyHarvested);
       break;
   }
 });

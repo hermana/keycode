@@ -795,10 +795,10 @@ Uses: ${this._num_hotkey_uses}`;
     list;
     title;
     key = "";
-    show(key, options) {
+    show(key, options, previouslyHarvested = false) {
       this.key = key;
       const capitalKey = KEY_MAP.find((k) => k.command === key)?.capital_key ?? key;
-      this.title.textContent = `You used a new hotkey: ${capitalKey}`;
+      this.title.textContent = previouslyHarvested ? `Replant ${capitalKey}` : `You used a new hotkey: ${capitalKey}`;
       this.list.innerHTML = "";
       let sawLocked = false;
       for (const opt of options) {
@@ -1012,7 +1012,7 @@ Sells for $${recipe.price}`;
         updateMoneyDisplay();
         break;
       case "choose_species":
-        speciesPicker.show(message.key, message.options);
+        speciesPicker.show(message.key, message.options, message.previouslyHarvested);
         break;
     }
   });

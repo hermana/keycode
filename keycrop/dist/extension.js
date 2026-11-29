@@ -272,6 +272,8 @@ var GameState = class _GameState {
   harvestedCounts = /* @__PURE__ */ new Map();
   cookedFoodCounts = /* @__PURE__ */ new Map();
   discoveredRecipes = /* @__PURE__ */ new Set();
+  /** Lifetime harvests per hotkey. Unlike plant entries, never cleared when a key is replanted. */
+  harvestsByKey = /* @__PURE__ */ new Map();
   money = 0;
   get playerMoney() {
     return this.money;
@@ -288,6 +290,13 @@ var GameState = class _GameState {
   get discovered() {
     return this.discoveredRecipes;
   }
+  get keyHarvests() {
+    return this.harvestsByKey;
+  }
+  /** Whether this hotkey has ever been used to harvest a plant. */
+  hasHarvested(key) {
+    return this.harvestsByKey.has(key);
+  }
   load() {
     this.plants = [];
     if (!fs.existsSync(this.filePath)) {
@@ -299,6 +308,7 @@ var GameState = class _GameState {
       this.harvestedCounts = new Map(Object.entries(saved.harvestedCounts ?? {}));
       this.cookedFoodCounts = new Map(Object.entries(saved.cookedFoodCounts ?? {}));
       this.money = saved.playerMoney ?? 0;
+      this.harvestsByKey = new Map(Object.entries(saved.harvestsByKey ?? {}));
       this.discoveredRecipes = /* @__PURE__ */ new Set([...saved.discoveredRecipes ?? [], ...this.cookedFoodCounts.keys()]);
       const seen = /* @__PURE__ */ new Map();
       for (const p of savedPlants) {
@@ -308,6 +318,11 @@ var GameState = class _GameState {
         }
       }
       this.plants = Array.from(seen.values());
+      for (const p of this.plants) {
+        if (p.harvested && !this.harvestsByKey.has(p.key)) {
+          this.harvestsByKey.set(p.key, 1);
+        }
+      }
     } catch (e) {
       console.error("Saved plants could not be loaded");
       console.error(e);
@@ -321,6 +336,7 @@ var GameState = class _GameState {
       harvestedCounts: Object.fromEntries(this.harvestedCounts),
       cookedFoodCounts: Object.fromEntries(this.cookedFoodCounts),
       discoveredRecipes: [...this.discoveredRecipes],
+      harvestsByKey: Object.fromEntries(this.harvestsByKey),
       playerMoney: this.money
     }));
   }
@@ -362,6 +378,7 @@ var GameState = class _GameState {
     const alreadyOwned = this.harvestedCounts.has(plant.species);
     const speciesBefore = this.harvestedCounts.size;
     plant.harvested = true;
+    this.harvestsByKey.set(key, (this.harvestsByKey.get(key) ?? 0) + 1);
     this.harvestedCounts.set(plant.species, (this.harvestedCounts.get(plant.species) ?? 0) + 1);
     const completedAllSpecies = speciesBefore < ALL_SPECIES.length && this.harvestedCounts.size === ALL_SPECIES.length;
     return { species: plant.species, alreadyOwned, completedAllSpecies };
@@ -507,7 +524,8 @@ function showSpeciesPicker(key) {
   greenhouse.postMessage({
     action: "choose_species",
     key,
-    options: buildSpeciesOptions(game.playerMoney)
+    options: buildSpeciesOptions(game.playerMoney),
+    previouslyHarvested: game.hasHarvested(key)
   });
 }
 function showNextPendingKey() {
@@ -606,6 +624,7 @@ var GreenhouseWebViewProvider = class extends BaseWebViewProvider {
       case "harvested": {
         const harvest = this.game.harvest(message.key);
         if (harvest) {
+          this.game.save();
           inventory.postMessage({
             action: "load_harvested",
             species: harvest.species,

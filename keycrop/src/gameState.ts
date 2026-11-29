@@ -28,6 +28,8 @@ export class GameState {
   private harvestedCounts = new Map<string, number>();
   private cookedFoodCounts = new Map<string, number>();
   private discoveredRecipes = new Set<string>();
+  /** Lifetime harvests per hotkey. Unlike plant entries, never cleared when a key is replanted. */
+  private harvestsByKey = new Map<string, number>();
   private money = 0;
 
   constructor(private readonly filePath: string) {}
@@ -37,6 +39,10 @@ export class GameState {
   get harvested(): ReadonlyMap<string, number> { return this.harvestedCounts; }
   get cooked(): ReadonlyMap<string, number> { return this.cookedFoodCounts; }
   get discovered(): ReadonlySet<string> { return this.discoveredRecipes; }
+  get keyHarvests(): ReadonlyMap<string, number> { return this.harvestsByKey; }
+
+  /** Whether this hotkey has ever been used to harvest a plant. */
+  hasHarvested(key: string): boolean { return this.harvestsByKey.has(key); }
 
   load(): void {
     this.plants = [];
@@ -47,6 +53,7 @@ export class GameState {
       this.harvestedCounts = new Map(Object.entries(saved.harvestedCounts ?? {}));
       this.cookedFoodCounts = new Map(Object.entries(saved.cookedFoodCounts ?? {}));
       this.money = saved.playerMoney ?? 0;
+      this.harvestsByKey = new Map(Object.entries(saved.harvestsByKey ?? {}));
       // Older saves have no discoveredRecipes; anything cooked and still held counts as discovered
       this.discoveredRecipes = new Set([...(saved.discoveredRecipes ?? []), ...this.cookedFoodCounts.keys()]);
       // Deduplicate by key — prefer non-harvested if there are conflicting entries
@@ -58,6 +65,10 @@ export class GameState {
         }
       }
       this.plants = Array.from(seen.values());
+      // Older saves have no harvestsByKey; credit plants that are still marked harvested
+      for (const p of this.plants) {
+        if (p.harvested && !this.harvestsByKey.has(p.key)) { this.harvestsByKey.set(p.key, 1); }
+      }
     } catch (e) {
       console.error('Saved plants could not be loaded');
       console.error(e);
@@ -72,6 +83,7 @@ export class GameState {
       harvestedCounts: Object.fromEntries(this.harvestedCounts),
       cookedFoodCounts: Object.fromEntries(this.cookedFoodCounts),
       discoveredRecipes: [...this.discoveredRecipes],
+      harvestsByKey: Object.fromEntries(this.harvestsByKey),
       playerMoney: this.money
     }));
   }
@@ -116,6 +128,7 @@ export class GameState {
     const alreadyOwned = this.harvestedCounts.has(plant.species);
     const speciesBefore = this.harvestedCounts.size;
     plant.harvested = true;
+    this.harvestsByKey.set(key, (this.harvestsByKey.get(key) ?? 0) + 1);
     this.harvestedCounts.set(plant.species, (this.harvestedCounts.get(plant.species) ?? 0) + 1);
     const completedAllSpecies = speciesBefore < ALL_SPECIES.length && this.harvestedCounts.size === ALL_SPECIES.length;
     return { species: plant.species, alreadyOwned, completedAllSpecies };
