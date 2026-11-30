@@ -67,6 +67,8 @@ Click on `Collection` to see which a log of which recipes you have already made.
 
 SCREENSHOT
 
+Note that you may need to adjust the size of the view in order to see everything in the Inventory.  
+
 ## Study tasks: five days of fixing games
 
 The study tasks are in [study-tasks/five-days-of-fixing-games](keycrop/study-tasks/five-days-of-fixing-games). Each day, you will debug two Python scripts. You may choose to interact with the plugin while doing the study tasks.

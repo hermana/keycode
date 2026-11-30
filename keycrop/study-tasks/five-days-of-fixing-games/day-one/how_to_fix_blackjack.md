@@ -13,7 +13,7 @@ To fix the game, you will need to make the following edits to the file. Please u
 
 # Running the game
 
-1. Open your terminal (`` CTRL+` `` (Windows/Linux) or `` CMD+` `` (Mac)) and use `ls` to check if `blackjack.py` shows up in the outputted list. If it does not, navigate to the file's directory in your terminal (If you are unfamiliar with terminal navigation, help can be found [here]). 
+1. Open your terminal (`` CTRL+` `` (Windows/Linux) or `` CMD+` `` (Mac)) and use `ls` to check if `blackjack.py` shows up in the outputted list. If it does not, navigate to the file's directory in your terminal (If you are unfamiliar with terminal navigation, help can be found [here](https://www.youtube.com/watch?v=V4ShSik25Wo)). 
 2. Run `python blackjack.py`. 
 3. OPTIONAL: If you'd like, you may now try out the game. You may need to make your terminal window larger or scroll up in order to read the game's instructions. 
 4. You have completed the task!
