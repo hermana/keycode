@@ -521,6 +521,7 @@ function removePendingKey(key) {
   }
 }
 function showSpeciesPicker(key) {
+  vscode2.window.showInformationMessage("\u{1F331} A new plant has sprouted in your greenhouse!");
   greenhouse.postMessage({
     action: "choose_species",
     key,
@@ -631,7 +632,7 @@ var GreenhouseWebViewProvider = class extends BaseWebViewProvider {
             count: 1
           });
           if (harvest.alreadyOwned) {
-            vscode2.window.showInformationMessage("Your " + message.text.replace(/_/g, " ") + " plant has been harvested!");
+            vscode2.window.showInformationMessage(`\u2728 Your ${message.text.replace(/_/g, " ")} plant has been harvested! \u2728`);
           }
           if (harvest.completedAllSpecies) {
             vscode2.window.showInformationMessage("Achievement unlocked: you've grown one of every plant!");
@@ -647,7 +648,6 @@ var GreenhouseWebViewProvider = class extends BaseWebViewProvider {
         if (this.game.playerMoney !== moneyBefore) {
           inventory.postMessage({ action: "load_money", amount: this.game.playerMoney });
         }
-        vscode2.window.showInformationMessage(`A new ${species.replace(/_/g, " ")} plant has sprouted in the greenhouse!`);
         this.postMessage({ action: "add", species, key });
         this.game.save();
         requestWebviewSave();
