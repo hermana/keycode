@@ -917,14 +917,14 @@ background: url(./vegetables/watermelon_large.png);
 }
 
 #species-picker-title {
-  padding: 10px 12px;
+  padding: 7px 12px;
   font-weight: bold;
   font-size: 0.85rem;
   border-bottom: 1px solid rgba(255,255,255,0.15);
 }
 
 #species-picker-subtitle {
-  padding: 6px 12px;
+  padding: 4px 12px;
   font-size: 0.75rem;
   opacity: 0.8;
   border-bottom: 1px solid rgba(255,255,255,0.15);
@@ -932,11 +932,11 @@ background: url(./vegetables/watermelon_large.png);
 
 #species-picker-list {
   overflow-y: auto;
-  padding: 4px 0;
+  padding: 2px 0;
 }
 
 .species-picker-separator {
-  padding: 4px 12px;
+  padding: 3px 12px;
   font-size: 0.7rem;
   opacity: 0.6;
   text-transform: uppercase;
@@ -946,7 +946,7 @@ background: url(./vegetables/watermelon_large.png);
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 12px;
+  padding: 3px 12px;
   cursor: pointer;
 }
 
@@ -964,8 +964,8 @@ background: url(./vegetables/watermelon_large.png);
 }
 
 .species-card-thumb {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   flex: none;
 }
 
