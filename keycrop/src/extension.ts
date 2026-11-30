@@ -9,6 +9,7 @@ import { KEY_MAP } from './keyMap';
 import { GameState } from './gameState';
 import { HotkeyTracker } from './hotkeyTracker';
 import { ActivityLog } from './activityLog';
+import { EditLog } from './editLog';
 import type { FromWebviewMessage, SpeciesOption } from './messages';
 
 const CURRENT_MODE: MODE = MODE.GAME;
@@ -121,6 +122,8 @@ export function activate(context: vscode.ExtensionContext) {
   hotkeys = new HotkeyTracker(path.join(storageFolder, 'hotkeys.json'));
   activity = new ActivityLog(path.join(storageFolder, 'plugin_data.json'));
   activity.record('vscode', 'opened');
+  // Disposing on deactivate also writes out any edits still waiting to be saved
+  context.subscriptions.push(new EditLog(path.join(storageFolder, 'edits.json')));
 
   game = new GameState(path.join(storageFolder, 'plants.json'));
   game.load();

@@ -36,8 +36,8 @@ __export(extension_exports, {
   deactivate: () => deactivate
 });
 module.exports = __toCommonJS(extension_exports);
-var vscode2 = __toESM(require("vscode"));
-var fs4 = __toESM(require("fs"));
+var vscode3 = __toESM(require("vscode"));
+var fs5 = __toESM(require("fs"));
 var path2 = __toESM(require("path"));
 
 // src/instructionsWebViewProvider.ts
@@ -473,6 +473,98 @@ var ActivityLog = class {
   }
 };
 
+// src/editLog.ts
+var fs4 = __toESM(require("fs"));
+var vscode2 = __toESM(require("vscode"));
+var MERGE_WINDOW_MS = 6e4;
+var SAVE_ECHO_MS = 2e3;
+var WRITE_DELAY_MS = 2e3;
+var IGNORED_PATH = /[\\/](\.git|__pycache__|node_modules|\.venv|venv)([\\/]|$)/;
+var EditLog = class {
+  constructor(filePath) {
+    this.filePath = filePath;
+    if (fs4.existsSync(filePath)) {
+      try {
+        this.entries = JSON.parse(fs4.readFileSync(filePath, "utf8"));
+      } catch {
+        this.entries = [];
+      }
+    }
+    this.disposables.push(
+      vscode2.workspace.onWillSaveTextDocument((e) => this.markSaved(e.document.uri)),
+      vscode2.workspace.onDidSaveTextDocument((doc) => this.markSaved(doc.uri)),
+      vscode2.workspace.onDidChangeTextDocument((e) => this.onEditorChange(e))
+    );
+    const watcher = vscode2.workspace.createFileSystemWatcher("**/*");
+    this.disposables.push(
+      watcher,
+      watcher.onDidChange((uri) => this.onDiskChange(uri)),
+      watcher.onDidCreate((uri) => this.onDiskChange(uri))
+    );
+  }
+  entries = [];
+  lastSaved = /* @__PURE__ */ new Map();
+  disposables = [];
+  writeTimer;
+  markSaved(uri) {
+    this.lastSaved.set(uri.fsPath, Date.now());
+  }
+  onEditorChange(e) {
+    if (e.document.uri.scheme !== "file" || e.contentChanges.length === 0) {
+      return;
+    }
+    if (!e.document.isDirty && e.reason === void 0) {
+      return;
+    }
+    this.record(e.document.uri.fsPath, false);
+  }
+  onDiskChange(uri) {
+    if (uri.scheme !== "file" || IGNORED_PATH.test(uri.fsPath)) {
+      return;
+    }
+    const saved = this.lastSaved.get(uri.fsPath);
+    if (saved !== void 0 && Date.now() - saved < SAVE_ECHO_MS) {
+      return;
+    }
+    try {
+      if (!fs4.statSync(uri.fsPath).isFile()) {
+        return;
+      }
+    } catch {
+      return;
+    }
+    this.record(uri.fsPath, true);
+  }
+  record(file, outsideEditor) {
+    const now = /* @__PURE__ */ new Date();
+    const last = this.entries[this.entries.length - 1];
+    if (!outsideEditor && last && !last.outsideEditor && last.file === file && now.getTime() - Date.parse(last.lastTimestamp) < MERGE_WINDOW_MS) {
+      last.lastTimestamp = now.toISOString();
+      last.changes += 1;
+    } else {
+      this.entries.push({ file, outsideEditor, timestamp: now.toISOString(), lastTimestamp: now.toISOString(), changes: 1 });
+    }
+    this.scheduleWrite();
+  }
+  scheduleWrite() {
+    if (this.writeTimer) {
+      return;
+    }
+    this.writeTimer = setTimeout(() => this.flush(), WRITE_DELAY_MS);
+  }
+  flush() {
+    if (this.writeTimer) {
+      clearTimeout(this.writeTimer);
+      this.writeTimer = void 0;
+    }
+    fs4.writeFileSync(this.filePath, JSON.stringify(this.entries, null, 2));
+  }
+  dispose() {
+    this.flush();
+    this.disposables.forEach((d) => d.dispose());
+  }
+};
+
 // src/extension.ts
 var CURRENT_MODE = 0 /* GAME */;
 var game;
@@ -481,7 +573,7 @@ var activity;
 var greenhouse;
 var instructions;
 var inventory;
-var config = vscode2.workspace.getConfiguration("keycrop");
+var config = vscode3.workspace.getConfiguration("keycrop");
 var pendingKeys = [];
 function requestWebviewSave() {
   greenhouse.postMessage({
@@ -521,7 +613,7 @@ function removePendingKey(key) {
   }
 }
 function showSpeciesPicker(key) {
-  vscode2.window.showInformationMessage("\u{1F331} A new plant has sprouted in your greenhouse!");
+  vscode3.window.showInformationMessage("\u{1F331} A new plant has sprouted in your greenhouse!");
   greenhouse.postMessage({
     action: "choose_species",
     key,
@@ -558,30 +650,31 @@ function buildSpeciesOptions(playerMoney) {
   ];
 }
 function logHotkeyUse(key, species) {
-  hotkeys.record(key, species, vscode2.window.activeTextEditor?.document.fileName ?? "");
+  hotkeys.record(key, species, vscode3.window.activeTextEditor?.document.fileName ?? "");
   instructions.postMessage({ action: "update_counts", counts: { ...hotkeys.counts } });
 }
 function activate(context) {
   const storageFolder = context.globalStorageUri.fsPath;
-  fs4.mkdirSync(storageFolder, { recursive: true });
+  fs5.mkdirSync(storageFolder, { recursive: true });
   hotkeys = new HotkeyTracker(path2.join(storageFolder, "hotkeys.json"));
   activity = new ActivityLog(path2.join(storageFolder, "plugin_data.json"));
   activity.record("vscode", "opened");
+  context.subscriptions.push(new EditLog(path2.join(storageFolder, "edits.json")));
   game = new GameState(path2.join(storageFolder, "plants.json"));
   game.load();
   instructions = new InstructionsWebViewProvider(context, () => ({ ...hotkeys.counts }), (event) => activity.record("instructions", event));
-  context.subscriptions.push(vscode2.window.registerWebviewViewProvider(InstructionsWebViewProvider.viewType, instructions));
+  context.subscriptions.push(vscode3.window.registerWebviewViewProvider(InstructionsWebViewProvider.viewType, instructions));
   if (CURRENT_MODE === 0 /* GAME */) {
     greenhouse = new GreenhouseWebViewProvider(context, game);
-    context.subscriptions.push(vscode2.window.registerWebviewViewProvider(GreenhouseWebViewProvider.viewType, greenhouse, { webviewOptions: { retainContextWhenHidden: true } }));
+    context.subscriptions.push(vscode3.window.registerWebviewViewProvider(GreenhouseWebViewProvider.viewType, greenhouse, { webviewOptions: { retainContextWhenHidden: true } }));
     inventory = new InventoryWebViewProvider(context, game);
-    context.subscriptions.push(vscode2.window.registerWebviewViewProvider(InventoryWebViewProvider.viewType, inventory, { webviewOptions: { retainContextWhenHidden: true } }));
+    context.subscriptions.push(vscode3.window.registerWebviewViewProvider(InventoryWebViewProvider.viewType, inventory, { webviewOptions: { retainContextWhenHidden: true } }));
   }
-  vscode2.workspace.onDidChangeConfiguration(() => {
-    config = vscode2.workspace.getConfiguration("keycrop");
+  vscode3.workspace.onDidChangeConfiguration(() => {
+    config = vscode3.workspace.getConfiguration("keycrop");
   });
   for (const { command, commandId } of KEY_MAP) {
-    context.subscriptions.push(vscode2.commands.registerCommand(commandId, () => growPlant(command)));
+    context.subscriptions.push(vscode3.commands.registerCommand(commandId, () => growPlant(command)));
   }
 }
 function deactivate() {
@@ -632,10 +725,10 @@ var GreenhouseWebViewProvider = class extends BaseWebViewProvider {
             count: 1
           });
           if (harvest.alreadyOwned) {
-            vscode2.window.showInformationMessage(`\u2728 Your ${message.text.replace(/_/g, " ")} plant has been harvested! \u2728`);
+            vscode3.window.showInformationMessage(`\u2728 Your ${message.text.replace(/_/g, " ")} plant has been harvested! \u2728`);
           }
           if (harvest.completedAllSpecies) {
-            vscode2.window.showInformationMessage("Achievement unlocked: you've grown one of every plant!");
+            vscode3.window.showInformationMessage("Achievement unlocked: you've grown one of every plant!");
             inventory.postMessage({ action: "achievement" });
           }
         }
@@ -659,15 +752,15 @@ var GreenhouseWebViewProvider = class extends BaseWebViewProvider {
         const species = message.species;
         const data = PLANTS[species];
         if (data) {
-          vscode2.window.showInformationMessage(`You need $${data.price} to unlock ${toLabel(species)}.`);
+          vscode3.window.showInformationMessage(`You need $${data.price} to unlock ${toLabel(species)}.`);
         }
         break;
       }
     }
   }
   getHtmlContent(webview) {
-    const style = webview.asWebviewUri(vscode2.Uri.joinPath(this.context.extensionUri, "dist/media", "style.css"));
-    const webviewJS = webview.asWebviewUri(vscode2.Uri.joinPath(this.context.extensionUri, "dist/media", "webview.js"));
+    const style = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media", "style.css"));
+    const webviewJS = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media", "webview.js"));
     return `
         <!DOCTYPE html>
         <html lang="en">
@@ -730,11 +823,11 @@ var InventoryWebViewProvider = class extends BaseWebViewProvider {
     }
   }
   getHtmlContent(webview) {
-    const style = webview.asWebviewUri(vscode2.Uri.joinPath(this.context.extensionUri, "dist/media", "style.css"));
-    const webviewJS = webview.asWebviewUri(vscode2.Uri.joinPath(this.context.extensionUri, "dist/media", "webview.js"));
-    const openPot = webview.asWebviewUri(vscode2.Uri.joinPath(this.context.extensionUri, "dist/media/pot", "closed.png"));
-    const closedPot = webview.asWebviewUri(vscode2.Uri.joinPath(this.context.extensionUri, "dist/media/pot", "open.png"));
-    const foodBase = webview.asWebviewUri(vscode2.Uri.joinPath(this.context.extensionUri, "dist/media/recipes/food"));
+    const style = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media", "style.css"));
+    const webviewJS = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media", "webview.js"));
+    const openPot = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media/pot", "closed.png"));
+    const closedPot = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media/pot", "open.png"));
+    const foodBase = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media/recipes/food"));
     return `
         <!DOCTYPE html>
         <html lang="en">
