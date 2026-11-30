@@ -34,13 +34,38 @@ The game needs custom keybindings to detect which hotkeys you use. Without them,
 
 ## The Keycrop Plugin
 
-INTRODUCTORY MATERIALS ON THE PLUGIN HERE. 
+Open the File Explorer sidebar. Three new views should now display: Keycrop Mappings, Keycrop Greenhouse, and Keycrop Inventory. Click on each view to expand it. 
 
-You may need to adjust the size of the view in order to see your garden. SCREENSHOT?  
 
-When you have harvested two or more plants, you can start making recipes. Click on the frying pan in the bottom right corner of the `Inventory` panel and select two plants to combine into a recipe. You may then sell the resulting food for profit. SCREENSHOT
+SCREENSHOT
 
-Click on "Collection" to see which a log of which recipes you have already made. SCREENSHOT
+### Keycrop Mappings
+
+This view displays information about which hotkeys are being tracked by the plugin and the number of times they have been used since the plugin has been active.  
+
+SCREENSHOT
+
+### Keycrop Greenhouse
+
+Whenever you use a hotkey that is not currently growing a plant in the greenhouse, you will be able to plant something new. A popup will appear in the greenhouse allowing you to select a plant. Once planted, using the hotkey will trigger the plant to grow. After repeated use of the associated hotkey, the plant will be harvested and added to your Inventory. 
+
+Note that may need to adjust the size of the view in order to see your garden. 
+
+SCREENSHOT  
+
+### Keycrop Inventory
+
+When a plant is harvested, it will appear along the top row of your greenhouse. 
+
+When you have harvested two or more plants, you can start making recipes. Click on the frying pan in the bottom right corner of the view and select two plants to combine into a recipe. Select `Cook` to make your recipe. 
+
+Anything in your inventory can be sold for profit by clicking on the item and selecting `Sell`. More money unlocks more plant species in the greenhouse. Your current earnings are visible in the bottom left corner of the Inventory. 
+
+SCREENSHOT
+
+Click on `Collection` to see which a log of which recipes you have already made. 
+
+SCREENSHOT
 
 ## Study tasks: five days of fixing games
 
