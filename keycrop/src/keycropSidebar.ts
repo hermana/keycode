@@ -1,9 +1,11 @@
 import * as vscode from 'vscode';
-import type { KeycropSection } from './keycropSection';
+import type { KeycropSection, ViewEvent } from './keycropSection';
 import type { FromWebviewMessage, ToWebviewMessage } from './messages';
 
 /** Envelope the sidebar webview sends to the extension. */
-export type FromSidebarMessage = { kind: 'section'; section: string; message: FromWebviewMessage };
+export type FromSidebarMessage =
+  | { kind: 'section'; section: string; message: FromWebviewMessage }
+  | { kind: 'clicked'; section: string };
 
 /** Envelope the extension sends to the sidebar webview, which hands `message` to that section's iframe. */
 export type ToSidebarMessage = { section: string; message: ToWebviewMessage };
@@ -24,7 +26,9 @@ export class KeycropSidebarProvider implements vscode.WebviewViewProvider {
 
   constructor(
     private readonly context: vscode.ExtensionContext,
-    private readonly sections: KeycropSection[]
+    private readonly sections: KeycropSection[],
+    /** Told when the sidebar as a whole is shown or hidden. */
+    private readonly onViewEvent?: (event: ViewEvent) => void
   ) {}
 
   public resolveWebviewView(webviewView: vscode.WebviewView): void {
@@ -35,17 +39,19 @@ export class KeycropSidebarProvider implements vscode.WebviewViewProvider {
       section.attach((message) => webview.postMessage({ section: section.id, message } satisfies ToSidebarMessage));
     }
 
-    const notifyAll = (event: 'opened' | 'closed') => this.sections.forEach(s => s.notifyViewEvent(event));
-    notifyAll('opened');
-    webviewView.onDidChangeVisibility(() => notifyAll(webviewView.visible ? 'opened' : 'closed'));
+    this.onViewEvent?.('opened');
+    webviewView.onDidChangeVisibility(() => this.onViewEvent?.(webviewView.visible ? 'opened' : 'closed'));
     webviewView.onDidDispose(() => {
-      notifyAll('closed');
+      this.onViewEvent?.('closed');
       this.sections.forEach(s => s.attach(undefined));
     });
 
     webview.onDidReceiveMessage((message: FromSidebarMessage) => {
+      const section = this.sections.find(s => s.id === message.section);
       if (message.kind === 'section') {
-        this.sections.find(s => s.id === message.section)?.onMessage(message.message);
+        section?.onMessage(message.message);
+      } else if (message.kind === 'clicked') {
+        section?.notifyViewEvent('clicked');
       }
     });
 
@@ -89,8 +95,9 @@ export class KeycropSidebarProvider implements vscode.WebviewViewProvider {
 
 /**
  * Prepends a script to a section's HTML that stands in for the real VS Code webview API
- * inside its iframe: `acquireVsCodeApi()` posts through the parent page, and key presses
- * are re-dispatched on the parent so VS Code still sees hotkeys pressed while a section has focus.
+ * inside its iframe: `acquireVsCodeApi()` posts through the parent page, clicks are
+ * reported for the activity log, and key presses are re-dispatched on the parent so
+ * VS Code still sees hotkeys pressed while a section has focus.
  */
 function withBridge(html: string, sectionId: string): string {
   const bridge = `<script>
@@ -105,6 +112,9 @@ function withBridge(html: string, sectionId: string): string {
         setState: function () {}
       };
     };
+    window.addEventListener('click', function () {
+      window.parent.postMessage({ __keycropBridge: true, section: SECTION, clicked: true }, '*');
+    }, true);
     ['keydown', 'keyup'].forEach(function (type) {
       window.addEventListener(type, function (e) {
         var copy = new KeyboardEvent(type, {

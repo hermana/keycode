@@ -1,7 +1,8 @@
 import * as vscode from 'vscode';
 import type { FromWebviewMessage, ToWebviewMessage } from './messages';
 
-export type ViewEvent = 'opened' | 'closed';
+/** 'opened'/'closed' are logged for the whole sidebar; 'clicked' for the section clicked in. */
+export type ViewEvent = 'opened' | 'closed' | 'clicked';
 
 /**
  * One section of the KeyCrop sidebar (Mappings, Greenhouse or Inventory).

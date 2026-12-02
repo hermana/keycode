@@ -232,9 +232,10 @@ var InstructionsSection = class extends KeycropSection {
 // src/keycropSidebar.ts
 var vscode2 = __toESM(require("vscode"));
 var KeycropSidebarProvider = class {
-  constructor(context, sections) {
+  constructor(context, sections, onViewEvent) {
     this.context = context;
     this.sections = sections;
+    this.onViewEvent = onViewEvent;
   }
   static viewType = "keycrop.sidebar";
   resolveWebviewView(webviewView) {
@@ -243,16 +244,18 @@ var KeycropSidebarProvider = class {
     for (const section of this.sections) {
       section.attach((message) => webview.postMessage({ section: section.id, message }));
     }
-    const notifyAll = (event) => this.sections.forEach((s) => s.notifyViewEvent(event));
-    notifyAll("opened");
-    webviewView.onDidChangeVisibility(() => notifyAll(webviewView.visible ? "opened" : "closed"));
+    this.onViewEvent?.("opened");
+    webviewView.onDidChangeVisibility(() => this.onViewEvent?.(webviewView.visible ? "opened" : "closed"));
     webviewView.onDidDispose(() => {
-      notifyAll("closed");
+      this.onViewEvent?.("closed");
       this.sections.forEach((s) => s.attach(void 0));
     });
     webview.onDidReceiveMessage((message) => {
+      const section = this.sections.find((s) => s.id === message.section);
       if (message.kind === "section") {
-        this.sections.find((s) => s.id === message.section)?.onMessage(message.message);
+        section?.onMessage(message.message);
+      } else if (message.kind === "clicked") {
+        section?.notifyViewEvent("clicked");
       }
     });
     webview.html = this.getHtml(webview);
@@ -298,6 +301,9 @@ function withBridge(html, sectionId) {
         setState: function () {}
       };
     };
+    window.addEventListener('click', function () {
+      window.parent.postMessage({ __keycropBridge: true, section: SECTION, clicked: true }, '*');
+    }, true);
     ['keydown', 'keyup'].forEach(function (type) {
       window.addEventListener(type, function (e) {
         var copy = new KeyboardEvent(type, {
@@ -756,7 +762,7 @@ function activate(context) {
   }
   context.subscriptions.push(vscode4.window.registerWebviewViewProvider(
     KeycropSidebarProvider.viewType,
-    new KeycropSidebarProvider(context, sections),
+    new KeycropSidebarProvider(context, sections, (event) => activity.record("keycrop", event)),
     { webviewOptions: { retainContextWhenHidden: true } }
   ));
   vscode4.workspace.onDidChangeConfiguration(() => {

@@ -34,47 +34,46 @@ The game needs custom keybindings to detect which hotkeys you use. Without them,
 
 ## The Keycrop Plugin
 
-Open the File Explorer sidebar. Three new views should now display: Keycrop Mappings, Keycrop Greenhouse, and Keycrop Inventory. Click on each view to expand it. 
+Click the seedling icon in the Activity Bar (the vertical bar of icons on the far left of VSCode) to open the Keycrop sidebar. Once the plugin loads, you will see three sections: Mappings, Greenhouse, and Inventory.
 
 <p align="center">
-  <img src="images/outlined/file_explorer.png" width="291" alt="VSCode Explorer sidebar with the Keycrop Mappings, Keycrop Greenhouse, and Keycrop Inventory views">
+  <img src="images/outlined/sideview_keycrop_full_panel_sprout_highlight.png" width="406" alt="The Keycrop sidebar, with the seedling icon highlighted in the Activity Bar">
 </p>
 
 
 ### Keycrop Mappings
 
-This view displays information about which hotkeys are being tracked by the plugin and the number of times they have been used since the plugin has been active.  
+This view displays information about which hotkeys are being tracked by the plugin and the number of times they have been used since the plugin has been active. You can scroll through the full list, or use the buttons at the bottom to filter by the type of hotkey being tracked.  
 
 <p align="center">
-  <img src="images/outlined/keycrop_mappings.png" width="518" alt="The Keycrop Mappings expanded view">
+  <img src="images/outlined/sideview_keycrop_full_panel_mapping_highlight.png" width="406" alt="The Keycrop sidebar, with the Mappings section highlighted">
 </p>
 
 ### Keycrop Greenhouse
 
 Whenever you use a hotkey that is not currently growing a plant in the greenhouse, you will be able to plant something new. A popup will appear in the greenhouse allowing you to select a plant. Once planted, using the hotkey will trigger the plant to grow. After repeated use of the associated hotkey, the plant will be harvested and added to your Inventory. 
 
-Note that may need to adjust the size of the view in order to see your garden. 
 
 <p align="center">
-  <img src="images/outlined/keycrop_greenhouse.png" width="520" alt="The Keycrop Greenhouse expanded view">
+  <img src="images/outlined/sideview_keycrop_full_panel_greenhouse_highlight.png" width="406" alt="The Keycrop sidebar, with the Greenhouse section highlighted">
 </p>
 
 ### Keycrop Inventory
 
-When a plant is harvested, it will appear along the top row of your greenhouse. 
+When a plant is harvested, it will appear along the top row of your Inventory. 
 
 When you have harvested two or more plants, you can start making recipes. Click on the frying pan in the bottom right corner of the view and select two plants to combine into a recipe. Select `Cook` to make your recipe. 
 
 Anything in your inventory can be sold for profit by clicking on the item and selecting `Sell`. More money unlocks more plant species in the greenhouse. Your current earnings are visible in the bottom left corner of the Inventory. 
 
 <p align="center">
-  <img src="images/outlined/keycrop_inventory.png" width="527" alt="The Keycrop Inventory expanded view">
+  <img src="images/outlined/sideview_keycrop_full_panel_inventory_highlight.png" width="406" alt="The Keycrop sidebar, with the Inventory section highlighted">
 </p>
 
 Click on `Collection` to see which a log of which recipes you have already made. 
 
 <p align="center">
-  <img src="images/outlined/keycrop_collection.png" width="513" alt="The Keycrop Inventory expanded view, in Collection mode">
+  <img src="images/outlined/sideview_keycrop_collections.png" width="334" alt="The Keycrop sidebar, with the Inventory section highlighted in Collection mode">
 </p>
 
 Note that you may need to adjust the size of the view in order to see everything in the Inventory.  

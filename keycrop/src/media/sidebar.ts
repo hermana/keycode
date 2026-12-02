@@ -4,7 +4,8 @@ import type { FromSidebarMessage, SidebarLayout, ToSidebarMessage } from '../key
 
 declare function acquireVsCodeApi(): { postMessage(message: FromSidebarMessage): void };
 
-type BridgeMessage = { __keycropBridge: true; section: string; message: unknown };
+/** From a section iframe: either a message for the extension, or a click to log. */
+type BridgeMessage = { __keycropBridge: true; section: string; message?: unknown; clicked?: true };
 
 const vscode = acquireVsCodeApi();
 const layout: SidebarLayout = JSON.parse(document.getElementById('kc-layout')!.textContent!);
@@ -57,6 +58,13 @@ function createFrame(sectionEl: HTMLElement, section: SidebarLayout['sections'][
 layout.sections.forEach((section, i) => {
   frames.set(section.id, createFrame(sectionEls[i], section));
 });
+
+// Clicks inside a section are reported by its iframe; its title bar lives on this page.
+for (const el of sectionEls) {
+  el.querySelector('.kc-section-title')?.addEventListener('click', () => {
+    vscode.postMessage({ kind: 'clicked', section: el.dataset.section! });
+  });
+}
 
 // ---- Theme ---------------------------------------------------------------
 
@@ -122,6 +130,10 @@ window.addEventListener('message', (event: MessageEvent) => {
   if (isBridgeMessage(data)) {
     const frame = frames.get(data.section);
     if (!frame || event.source !== frame.contentWindow) { return; }
+    if (data.clicked) {
+      vscode.postMessage({ kind: 'clicked', section: data.section });
+      return;
+    }
     if (!readySections.has(data.section)) {
       readySections.add(data.section);
       for (const queued of pending.get(data.section) ?? []) {

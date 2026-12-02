@@ -3,7 +3,10 @@ import type { ViewEvent } from './keycropSection';
 
 type ActivityEntry = { view: string; event: ViewEvent; timestamp: string };
 
-/** Records when each KeyCrop view (and VS Code itself) is opened or closed, to plugin_data.json. */
+/**
+ * Records to plugin_data.json when VS Code and the KeyCrop sidebar ('keycrop') are opened
+ * or closed, and each click in a sidebar section ('instructions', 'greenhouse', 'inventory').
+ */
 export class ActivityLog {
   private entries: ActivityEntry[] = [];
 

@@ -37,6 +37,11 @@
   layout.sections.forEach((section, i) => {
     frames.set(section.id, createFrame(sectionEls[i], section));
   });
+  for (const el of sectionEls) {
+    el.querySelector(".kc-section-title")?.addEventListener("click", () => {
+      vscode.postMessage({ kind: "clicked", section: el.dataset.section });
+    });
+  }
   var DEFAULT_STYLES_ID = "_defaultStyles";
   function copyTheme(doc) {
     const style = document.documentElement.getAttribute("style");
@@ -88,6 +93,10 @@
     if (isBridgeMessage(data)) {
       const frame = frames.get(data.section);
       if (!frame || event.source !== frame.contentWindow) {
+        return;
+      }
+      if (data.clicked) {
+        vscode.postMessage({ kind: "clicked", section: data.section });
         return;
       }
       if (!readySections.has(data.section)) {

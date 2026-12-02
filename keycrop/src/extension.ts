@@ -140,7 +140,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 	context.subscriptions.push(vscode.window.registerWebviewViewProvider(
 		KeycropSidebarProvider.viewType,
-		new KeycropSidebarProvider(context, sections),
+		new KeycropSidebarProvider(context, sections, (event) => activity.record('keycrop', event)),
 		{ webviewOptions: { retainContextWhenHidden: true } }
 	));
 
