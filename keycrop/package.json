@@ -3,7 +3,7 @@
   "publisher": "hermana",
   "displayName": "keycrop",
   "description": "A virtual greenhouse game for learning VSCode hotkeys",
-  "version": "0.0.2",
+  "version": "0.1.2",
   "engines": {
     "vscode": "^1.97.0"
   },

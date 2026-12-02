@@ -7,15 +7,15 @@
 
 You need VSCode version 1.97.0 or newer.
 
-1. Download `keycrop-0.0.2.vsix` from the [Releases page](https://github.com/hermana/keycode/releases). It should appear under `Assets`. 
+1. Download `keycrop-0.1.2.vsix` from the [Releases page](https://github.com/hermana/keycode/releases). It should appear under `Assets`. 
 2. In VSCode, open the Extensions view (`CTRL+SHIFT+X` or `CMD+SHIFT+X`).
 3. Click the `...` menu at the top of the Extensions view and select **Install from VSIX...**.
-4. Select the `keycrop-0.0.2.vsix` file you downloaded.
+4. Select the `keycrop-0.1.2.vsix` file you downloaded.
 
 Alternatively, you can install it from your terminal:
 
 ```
-code --install-extension keycrop-0.0.2.vsix
+code --install-extension keycrop-0.1.2.vsix
 ```
 
 
