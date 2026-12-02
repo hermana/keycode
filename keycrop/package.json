@@ -21,23 +21,32 @@
         "title": "Hello World"
       }
     ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "keycrop",
+          "title": "Keycrop",
+          "icon": "resources/keycrop.svg"
+        }
+      ]
+    },
     "views": {
-      "explorer": [
+      "keycrop": [
         {
           "id": "instructions",
-          "name": "keycrop mappings",
+          "name": "Mappings",
           "contextualTitle": "See instructions on how to grow plants!",
           "type": "webview"
         },
         {
           "id": "greenhouse",
-          "name": "keycrop greenhouse",
+          "name": "Greenhouse",
           "contextualTitle": "Use hotkeys to grow your crop!",
           "type": "webview"
         },
         {
           "id": "inventory",
-          "name": "keycrop inventory",
+          "name": "Inventory",
           "contextualTitle": "Collect all the plants to complete the game!",
           "type": "webview"
         }

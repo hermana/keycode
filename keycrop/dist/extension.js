@@ -1,12 +1,152 @@
-"use strict";var q=Object.create;var L=Object.defineProperty;var Q=Object.getOwnPropertyDescriptor;var X=Object.getOwnPropertyNames;var Z=Object.getPrototypeOf,ee=Object.prototype.hasOwnProperty;var te=(s,e)=>{for(var t in e)L(s,t,{get:e[t],enumerable:!0})},V=(s,e,t,o)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of X(e))!ee.call(s,i)&&i!==t&&L(s,i,{get:()=>e[i],enumerable:!(o=Q(e,i))||o.enumerable});return s};var d=(s,e,t)=>(t=s!=null?q(Z(s)):{},V(e||!s||!s.__esModule?L(t,"default",{value:s,enumerable:!0}):t,s)),oe=s=>V(L({},"__esModule",{value:!0}),s);var me={};te(me,{GreenhouseWebViewProvider:()=>x,InventoryWebViewProvider:()=>P,activate:()=>le,deactivate:()=>pe});module.exports=oe(me);var n=d(require("vscode")),$=d(require("fs")),T=d(require("path"));var K=d(require("vscode"));var p=[{key:"ctrl+shift+p",category:"Using VSCode",capital_key:"CTRL+SHIFT+P",command:"command_palette",commandId:"keycrop.growCommandPalette",description:"Show command palette",active:!0},{key:"ctrl+shift+k",category:"Editing",capital_key:"CTRL+SHIFT+K",command:"delete_current_line",commandId:"keycrop.growDeleteCurrentLine",description:"Delete current line",active:!1},{key:"ctrl+shift+\\",category:"Navigating Code",capital_key:"CTRL+SHIFT+\\",command:"jump_to_bracket",commandId:"keycrop.growJumpToBracket",description:"Jump to bracket",active:!1},{key:"ctrl+t",category:"Navigating Code",capital_key:"CTRL+T",command:"show_all_symbols",commandId:"keycrop.growShowAllSymbols",description:"Show all symbols",active:!1},{key:"ctrl+shift+o",category:"Navigating Code",capital_key:"CTRL+SHIFT+O",command:"go_to_symbol",commandId:"keycrop.growGoToSymbol",description:"Go to symbol",active:!1},{key:"ctrl+shift+m",category:"Debugging",capital_key:"CTRL+SHIFT+M",command:"view_problems",commandId:"keycrop.growViewProblems",description:"View problems",active:!1},{key:"ctrl+shift+l",category:"Multicursor",capital_key:"CTRL+SHIFT+L",command:"cursor_at_all_occurrences",commandId:"keycrop.growCursorAtAllOccurrences",description:"Add a cursor at all occurrences",active:!1},{key:"ctrl+shift+space",category:"IntelliSense",capital_key:"CTRL+SHIFT+SPACE",command:"trigger_parameter_hints",commandId:"keycrop.growTriggerParameterHints",description:"Trigger parameter hints",active:!0},{key:"ctrl+\\",category:"Using VSCode",capital_key:"CTRL+\\",command:"split_editor",commandId:"keycrop.growSplitEditor",description:"Split editor",active:!0},{key:"ctrl+shift+tab",category:"Using VSCode",capital_key:"CTRL+SHIFT+TAB",command:"open_last_used_editor_in_group",commandId:"keycrop.growOpenLastUsedEditorInGroup",description:"Open last used editor in group",active:!1},{key:"ctrl+`",category:"Terminal",capital_key:"CTRL+`",command:"toggle_terminal",commandId:"keycrop.growToggleTerminal",description:"Toggle terminal",active:!0},{key:"ctrl+shift+`",category:"Terminal",capital_key:"CTRL+SHIFT+`",command:"create_new_terminal",commandId:"keycrop.growCreateNewTerminal",description:"Create new terminal",active:!0},{key:"ctrl+g",category:"Navigating Code",capital_key:"CTRL+G",command:"go_to_line",commandId:"keycrop.growGoToLine",description:"Go to line",active:!0},{key:"ctrl+.",category:"Navigating Code",capital_key:"CTRL+.",command:"quick_fix",commandId:"keycrop.growQuickFix",description:"Quick Fix",active:!1},{key:"ctrl+shift+s",category:"Using VSCode",capital_key:"CTRL+SHIFT+S",command:"save_file_as",commandId:"keycrop.growSaveFileAs",description:"Save File As",active:!1},{key:"alt+up",category:"Editing",capital_key:"ALT+UP",command:"move_line_up",commandId:"keycrop.growMoveLineUp",description:"Move line up",active:!1},{key:"alt+down",category:"Editing",capital_key:"ALT+DOWN",command:"move_line_down",commandId:"keycrop.growMoveLineDown",description:"Move line down",active:!1},{key:"ctrl+l",category:"Editing",capital_key:"CTRL+L",command:"select_line",commandId:"keycrop.growSelectLine",description:"Select line",active:!1},{key:"shift+alt+i",category:"Multicursor",capital_key:"SHIFT+ALT+I",command:"insert_cursor_at_end_of_each_line_selected",commandId:"keycrop.growInsertCursorAtEndOfEachLineSelected",description:"Insert cursor at end of each line selected",active:!1},{key:"ctrl+shift+up",category:"Multicursor",capital_key:"CTRL+SHIFT+UP",command:"add_cursor_above",commandId:"keycrop.growInsertCursorAbove",description:"Add cursor above",active:!1},{key:"ctrl+shift+down",category:"Multicursor",capital_key:"CTRL+SHIFT+DOWN",command:"add_cursor_below",commandId:"keycrop.growInsertCursorBelow",description:"Add cursor below",active:!1},{key:"ctrl+space",category:"IntelliSense",capital_key:"CTRL+SPACE",command:"trigger_suggest",commandId:"keycrop.growTriggerSuggestions",description:"Trigger suggestions",active:!1},{key:"ctrl+k ctrl+i",category:"IntelliSense",capital_key:"CTRL+K CTRL+I",command:"show_hover",commandId:"keycrop.growShowHover",description:"Show hover with function details",active:!1},{key:"ctrl+k v",category:"Markdown",capital_key:"CTRL+K V",command:"open_markdown_side",commandId:"keycrop.growOpenMarkdownSide",description:"Open markdown to the side",active:!0},{key:"ctrl+shift+v",category:"Markdown",capital_key:"CTRL+SHIFT+V",command:"open_markdown_preview",commandId:"keycrop.growOpenMarkdownPreview",description:"Open markdown preview",active:!0},{key:"ctrl+h",category:"Search",capital_key:"CTRL+H",command:"replace",commandId:"keycrop.growReplace",description:"Replace",active:!0},{key:"shift+alt+down",category:"Editing",capital_key:"SHIFT+ALT+DOWN",command:"copy_line_below",commandId:"keycrop.growCopyLineBelow",description:"Copy line below",active:!1},{key:"shift+alt+up",category:"Editing",capital_key:"SHIFT+ALT+UP",command:"copy_line_above",commandId:"keycrop.growCopyLineAbove",description:"Copy line above",active:!1},{key:"ctrl+f",category:"Search",capital_key:"CTRL+F",command:"find",commandId:"keycrop.growFind",description:"Find",active:!0},{key:"shift+alt+right",category:"Editing",capital_key:"SHIFT+ALT+RIGHT",command:"expand_selection",commandId:"keycrop.growExpandSelection",description:"Expand selection",active:!1},{key:"shift+alt+left",category:"Editing",capital_key:"SHIFT+ALT+LEFT",command:"reduce_selection",commandId:"keycrop.growReduceSelection",description:"Reduce selection",active:!1},{key:"ctrl+shift+a",category:"Editing",capital_key:"CTRL+SHIFT+A",command:"toggle_block_comment",commandId:"keycrop.growToggleBlockComment",description:"Toggle block comment",active:!1},{key:"ctrl+c",category:"Editing",capital_key:"CTRL+C",command:"copy",commandId:"keycrop.growCopy",description:"Copy",active:!1},{key:"ctrl+v",category:"Editing",capital_key:"CTRL+V",command:"paste",commandId:"keycrop.growPaste",description:"Paste",active:!1},{key:"ctrl+]",category:"Editing",capital_key:"CTRL+]",command:"indent_line",commandId:"keycrop.growIndentLine",description:"Indent selection",active:!0},{key:"ctrl+[",category:"Editing",capital_key:"CTRL+[",command:"outdent_line",commandId:"keycrop.growOutdentLine",description:"Outdent selection",active:!0}],j=[{name:"Novice",minUses:1,className:"level-novice"},{name:"Apprentice",minUses:15,className:"level-apprentice"},{name:"Journeyman",minUses:30,className:"level-journeyman"},{name:"Expert",minUses:60,className:"level-expert"},{name:"Grandmaster",minUses:120,className:"level-grandmaster"}];var y=class{constructor(e,t){this.context=e;this.onViewEvent=t}view;postMessage(e){this.view?.webview.postMessage(e)}resolveWebviewView(e,t,o){this.view=e,this.onViewEvent?.("opened"),e.onDidChangeVisibility(()=>this.onViewEvent?.(e.visible?"opened":"closed")),e.onDidDispose(()=>this.onViewEvent?.("closed"));let i=e.webview;i.options={enableScripts:!0},i.html=this.getHtmlContent(i),i.onDidReceiveMessage(a=>this.onMessage(a))}};var S=class extends y{constructor(t,o,i){super(t,i);this.getHotkeyCounts=o}static viewType="instructions";onMessage(t){t.type==="init"&&this.postMessage({action:"update_counts",counts:this.getHotkeyCounts()})}getHtmlContent(t){let o=t.asWebviewUri(K.Uri.joinPath(this.context.extensionUri,"dist/media","style.css")),i=p.filter(c=>c.active),r=[...new Set(i.map(c=>c.category))].map(c=>`<button class="category-btn" data-category="${c}">${c}</button>`).join(`
-        `),v=i.map(c=>`<tr data-category="${c.category}" data-command="${c.command}"><td>${c.capital_key}</td><td>${c.description}</td><td class="use-count">0</td><td class="level-cell"></td></tr>`).join(`
-                `);return`
+"use strict";
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// src/extension.ts
+var extension_exports = {};
+__export(extension_exports, {
+  GreenhouseWebViewProvider: () => GreenhouseWebViewProvider,
+  InventoryWebViewProvider: () => InventoryWebViewProvider,
+  activate: () => activate,
+  deactivate: () => deactivate
+});
+module.exports = __toCommonJS(extension_exports);
+var vscode3 = __toESM(require("vscode"));
+var fs5 = __toESM(require("fs"));
+var path2 = __toESM(require("path"));
+
+// src/instructionsWebViewProvider.ts
+var vscode = __toESM(require("vscode"));
+
+// src/keyMap.ts
+var KEY_MAP = [
+  { key: "ctrl+shift+p", category: "Using VSCode", capital_key: "CTRL+SHIFT+P", command: "command_palette", commandId: "keycrop.growCommandPalette", description: "Show command palette", active: true },
+  { key: "ctrl+shift+k", category: "Editing", capital_key: "CTRL+SHIFT+K", command: "delete_current_line", commandId: "keycrop.growDeleteCurrentLine", description: "Delete current line", active: false },
+  { key: "ctrl+shift+\\", category: "Navigating Code", capital_key: "CTRL+SHIFT+\\", command: "jump_to_bracket", commandId: "keycrop.growJumpToBracket", description: "Jump to bracket", active: false },
+  { key: "ctrl+t", category: "Navigating Code", capital_key: "CTRL+T", command: "show_all_symbols", commandId: "keycrop.growShowAllSymbols", description: "Show all symbols", active: false },
+  { key: "ctrl+shift+o", category: "Navigating Code", capital_key: "CTRL+SHIFT+O", command: "go_to_symbol", commandId: "keycrop.growGoToSymbol", description: "Go to symbol", active: false },
+  { key: "ctrl+shift+m", category: "Debugging", capital_key: "CTRL+SHIFT+M", command: "view_problems", commandId: "keycrop.growViewProblems", description: "View problems", active: false },
+  { key: "ctrl+shift+l", category: "Multicursor", capital_key: "CTRL+SHIFT+L", command: "cursor_at_all_occurrences", commandId: "keycrop.growCursorAtAllOccurrences", description: "Add a cursor at all occurrences", active: false },
+  { key: "ctrl+shift+space", category: "IntelliSense", capital_key: "CTRL+SHIFT+SPACE", command: "trigger_parameter_hints", commandId: "keycrop.growTriggerParameterHints", description: "Trigger parameter hints", active: true },
+  { key: "ctrl+\\", category: "Using VSCode", capital_key: "CTRL+\\", command: "split_editor", commandId: "keycrop.growSplitEditor", description: "Split editor", active: true },
+  { key: "ctrl+shift+tab", category: "Using VSCode", capital_key: "CTRL+SHIFT+TAB", command: "open_last_used_editor_in_group", commandId: "keycrop.growOpenLastUsedEditorInGroup", description: "Open last used editor in group", active: false },
+  { key: "ctrl+`", category: "Terminal", capital_key: "CTRL+`", command: "toggle_terminal", commandId: "keycrop.growToggleTerminal", description: "Toggle terminal", active: true },
+  { key: "ctrl+shift+`", category: "Terminal", capital_key: "CTRL+SHIFT+`", command: "create_new_terminal", commandId: "keycrop.growCreateNewTerminal", description: "Create new terminal", active: true },
+  { key: "ctrl+g", category: "Navigating Code", capital_key: "CTRL+G", command: "go_to_line", commandId: "keycrop.growGoToLine", description: "Go to line", active: true },
+  // this is where I started adding new stuff
+  { key: "ctrl+.", category: "Navigating Code", capital_key: "CTRL+.", command: "quick_fix", commandId: "keycrop.growQuickFix", description: "Quick Fix", active: false },
+  { key: "ctrl+shift+s", category: "Using VSCode", capital_key: "CTRL+SHIFT+S", command: "save_file_as", commandId: "keycrop.growSaveFileAs", description: "Save File As", active: false },
+  { key: "alt+up", category: "Editing", capital_key: "ALT+UP", command: "move_line_up", commandId: "keycrop.growMoveLineUp", description: "Move line up", active: false },
+  { key: "alt+down", category: "Editing", capital_key: "ALT+DOWN", command: "move_line_down", commandId: "keycrop.growMoveLineDown", description: "Move line down", active: false },
+  { key: "ctrl+l", category: "Editing", capital_key: "CTRL+L", command: "select_line", commandId: "keycrop.growSelectLine", description: "Select line", active: false },
+  { key: "shift+alt+i", category: "Multicursor", capital_key: "SHIFT+ALT+I", command: "insert_cursor_at_end_of_each_line_selected", commandId: "keycrop.growInsertCursorAtEndOfEachLineSelected", description: "Insert cursor at end of each line selected", active: false },
+  { key: "ctrl+shift+up", category: "Multicursor", capital_key: "CTRL+SHIFT+UP", command: "add_cursor_above", commandId: "keycrop.growInsertCursorAbove", description: "Add cursor above", active: false },
+  { key: "ctrl+shift+down", category: "Multicursor", capital_key: "CTRL+SHIFT+DOWN", command: "add_cursor_below", commandId: "keycrop.growInsertCursorBelow", description: "Add cursor below", active: false },
+  { key: "ctrl+space", category: "IntelliSense", capital_key: "CTRL+SPACE", command: "trigger_suggest", commandId: "keycrop.growTriggerSuggestions", description: "Trigger suggestions", active: false },
+  { key: "ctrl+k ctrl+i", category: "IntelliSense", capital_key: "CTRL+K CTRL+I", command: "show_hover", commandId: "keycrop.growShowHover", description: "Show hover with function details", active: false },
+  { key: "ctrl+k v", category: "Markdown", capital_key: "CTRL+K V", command: "open_markdown_side", commandId: "keycrop.growOpenMarkdownSide", description: "Open markdown to the side", active: true },
+  { key: "ctrl+shift+v", category: "Markdown", capital_key: "CTRL+SHIFT+V", command: "open_markdown_preview", commandId: "keycrop.growOpenMarkdownPreview", description: "Open markdown preview", active: true },
+  { key: "ctrl+h", category: "Search", capital_key: "CTRL+H", command: "replace", commandId: "keycrop.growReplace", description: "Replace", active: true },
+  { key: "shift+alt+down", category: "Editing", capital_key: "SHIFT+ALT+DOWN", command: "copy_line_below", commandId: "keycrop.growCopyLineBelow", description: "Copy line below", active: false },
+  { key: "shift+alt+up", category: "Editing", capital_key: "SHIFT+ALT+UP", command: "copy_line_above", commandId: "keycrop.growCopyLineAbove", description: "Copy line above", active: false },
+  { key: "ctrl+f", category: "Search", capital_key: "CTRL+F", command: "find", commandId: "keycrop.growFind", description: "Find", active: true },
+  { key: "shift+alt+right", category: "Editing", capital_key: "SHIFT+ALT+RIGHT", command: "expand_selection", commandId: "keycrop.growExpandSelection", description: "Expand selection", active: false },
+  { key: "shift+alt+left", category: "Editing", capital_key: "SHIFT+ALT+LEFT", command: "reduce_selection", commandId: "keycrop.growReduceSelection", description: "Reduce selection", active: false },
+  { key: "ctrl+shift+a", category: "Editing", capital_key: "CTRL+SHIFT+A", command: "toggle_block_comment", commandId: "keycrop.growToggleBlockComment", description: "Toggle block comment", active: false },
+  { key: "ctrl+c", category: "Editing", capital_key: "CTRL+C", command: "copy", commandId: "keycrop.growCopy", description: "Copy", active: false },
+  { key: "ctrl+v", category: "Editing", capital_key: "CTRL+V", command: "paste", commandId: "keycrop.growPaste", description: "Paste", active: false },
+  { key: "ctrl+]", category: "Editing", capital_key: "CTRL+]", command: "indent_line", commandId: "keycrop.growIndentLine", description: "Indent selection", active: true },
+  { key: "ctrl+[", category: "Editing", capital_key: "CTRL+[", command: "outdent_line", commandId: "keycrop.growOutdentLine", description: "Outdent selection", active: true }
+];
+var HOTKEY_LEVELS = [
+  { name: "Novice", minUses: 1, className: "level-novice" },
+  // lead
+  { name: "Apprentice", minUses: 15, className: "level-apprentice" },
+  // bronze
+  { name: "Journeyman", minUses: 30, className: "level-journeyman" },
+  // silver
+  { name: "Expert", minUses: 60, className: "level-expert" },
+  // gold
+  { name: "Grandmaster", minUses: 120, className: "level-grandmaster" }
+  // diamond
+];
+
+// src/baseWebViewProvider.ts
+var BaseWebViewProvider = class {
+  constructor(context, onViewEvent) {
+    this.context = context;
+    this.onViewEvent = onViewEvent;
+  }
+  view;
+  postMessage(message) {
+    this.view?.webview.postMessage(message);
+  }
+  resolveWebviewView(webviewView, _context, _token) {
+    this.view = webviewView;
+    this.onViewEvent?.("opened");
+    webviewView.onDidChangeVisibility(() => this.onViewEvent?.(webviewView.visible ? "opened" : "closed"));
+    webviewView.onDidDispose(() => this.onViewEvent?.("closed"));
+    const webview = webviewView.webview;
+    webview.options = { enableScripts: true };
+    webview.html = this.getHtmlContent(webview);
+    webview.onDidReceiveMessage((message) => this.onMessage(message));
+  }
+};
+
+// src/instructionsWebViewProvider.ts
+var InstructionsWebViewProvider = class extends BaseWebViewProvider {
+  constructor(context, getHotkeyCounts, onViewEvent) {
+    super(context, onViewEvent);
+    this.getHotkeyCounts = getHotkeyCounts;
+  }
+  static viewType = "instructions";
+  onMessage(message) {
+    if (message.type === "init") {
+      this.postMessage({ action: "update_counts", counts: this.getHotkeyCounts() });
+    }
+  }
+  getHtmlContent(webview) {
+    const style = webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri, "dist/media", "style.css"));
+    const activeKeys = KEY_MAP.filter((k) => k.active);
+    const categories = [...new Set(activeKeys.map((k) => k.category))];
+    const categoryButtons = categories.map(
+      (cat) => `<button class="category-btn" data-category="${cat}">${cat}</button>`
+    ).join("\n        ");
+    const tableRows = activeKeys.map(
+      (k) => `<tr data-category="${k.category}" data-command="${k.command}"><td>${k.capital_key}</td><td>${k.description}</td><td class="use-count">0</td><td class="level-cell"></td></tr>`
+    ).join("\n                ");
+    return `
       <!DOCTYPE html>
       <html lang="en">
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="${o}" rel="stylesheet">
+        <link href="${style}" rel="stylesheet">
         <title>KeyCrop Mappings</title>
       </head>
       <body>
@@ -22,17 +162,17 @@
                 </tr>
               </thead>
               <tbody>
-                ${v}
+                ${tableRows}
               </tbody>
             </table>
           </div>
           <div class="category-btn-row">
-            ${r}
+            ${categoryButtons}
           </div>
         </div>
         <script>
           const vscode = acquireVsCodeApi();
-          const LEVELS = ${JSON.stringify(j)};
+          const LEVELS = ${JSON.stringify(HOTKEY_LEVELS)};
 
           function levelFor(count) {
             let level = null;
@@ -87,29 +227,614 @@
         </script>
       </body>
       </html>
-    `}};var h={bean:{price:2,category:"vegetable",description:"A humble unassuming legume."},tomato:{price:2,category:"vegetable",description:"This crop has a wide variety of culinary uses."},broccoli:{price:2,category:"vegetable",description:"Nutritious"},chili:{price:2,category:"vegetable",description:"Spicy and flavorful."},lettuce:{price:2,category:"vegetable",description:"Great in salads"},rhubarb:{price:2,category:"vegetable",description:"The stalks are edible."},ivy:{price:25,category:"decorative",description:"A decorative ground cover."},jacaranda_tree:{price:25,category:"decorative",description:"A tree with purple leaves."},raspberry:{price:4,category:"fruit",description:"A sweet and tart fruit."},strawberry:{price:4,category:"fruit",description:"A sweet and juicy fruit."},watermelon:{price:4,category:"fruit",description:"Great with hotkeys in the summer."},glowberry:{price:50,category:"exotic",description:"Glowberries emit a soft bioluminescent hue."},bulbino:{price:50,category:"exotic",description:"A mysterious plant."},poison_cabbage:{price:50,category:"exotic",description:"Closely related to regular cabbage."},neon_mould:{price:50,category:"exotic",description:"Radioactive mould."}},f=Object.keys(h);function D(s){return s.replace(/_/g," ").replace(/\b\w/g,e=>e.toUpperCase())}function R(s){let e=h[s];return!e||e.category==="vegetable"}function w(s){return R(s)?0:h[s].price}var m=d(require("fs")),G=d(require("path"));var F=class s{constructor(e){this.filePath=e}plants=[];harvestedCounts=new Map;cookedFoodCounts=new Map;discoveredRecipes=new Set;harvestsByKey=new Map;money=0;get playerMoney(){return this.money}get allPlants(){return this.plants}get harvested(){return this.harvestedCounts}get cooked(){return this.cookedFoodCounts}get discovered(){return this.discoveredRecipes}get keyHarvests(){return this.harvestsByKey}hasHarvested(e){return this.harvestsByKey.has(e)}load(){if(this.plants=[],!!m.existsSync(this.filePath))try{let e=JSON.parse(m.readFileSync(this.filePath,"utf8")),t=e.plants??e;this.harvestedCounts=new Map(Object.entries(e.harvestedCounts??{})),this.cookedFoodCounts=new Map(Object.entries(e.cookedFoodCounts??{})),this.money=e.playerMoney??0,this.harvestsByKey=new Map(Object.entries(e.harvestsByKey??{})),this.discoveredRecipes=new Set([...e.discoveredRecipes??[],...this.cookedFoodCounts.keys()]);let o=new Map;for(let i of t){let a=o.get(i.key);(!a||!i.harvested&&a.harvested)&&o.set(i.key,{key:i.key,species:i.species,size:i.size,harvested:i.harvested,hotkey_uses:i.hotkey_uses})}this.plants=Array.from(o.values());for(let i of this.plants)i.harvested&&!this.harvestsByKey.has(i.key)&&this.harvestsByKey.set(i.key,1)}catch(e){console.error("Saved plants could not be loaded"),console.error(e),this.plants=[]}}save(){m.mkdirSync(G.dirname(this.filePath),{recursive:!0}),m.writeFileSync(this.filePath,JSON.stringify({plants:this.plants,harvestedCounts:Object.fromEntries(this.harvestedCounts),cookedFoodCounts:Object.fromEntries(this.cookedFoodCounts),discoveredRecipes:[...this.discoveredRecipes],harvestsByKey:Object.fromEntries(this.harvestsByKey),playerMoney:this.money}))}growingPlant(e){return this.plants.find(t=>t.key===e&&!t.harvested)}clearKey(e){this.plants=this.plants.filter(t=>t.key!==e)}plant(e,t){this.money-=w(t);let o={key:e,species:t,size:"start",harvested:!1,hotkey_uses:1};return this.plants.push(o),o}updateGrowth(e){for(let t of e){let o=this.plants.find(i=>i.key===t.key);o&&(o.size=t.size,o.hotkey_uses=t.hotkey_uses)}}harvest(e){let t=this.growingPlant(e);if(!t)return;let o=this.harvestedCounts.has(t.species),i=this.harvestedCounts.size;t.harvested=!0,this.harvestsByKey.set(e,(this.harvestsByKey.get(e)??0)+1),this.harvestedCounts.set(t.species,(this.harvestedCounts.get(t.species)??0)+1);let a=i<f.length&&this.harvestedCounts.size===f.length;return{species:t.species,alreadyOwned:o,completedAllSpecies:a}}sell(e,t,o){this.money+=e,t?s.decrement(this.harvestedCounts,t):o&&s.decrement(this.cookedFoodCounts,o)}cook(e,t){this.cookedFoodCounts.set(e,(this.cookedFoodCounts.get(e)??0)+1);for(let i of t)s.decrement(this.harvestedCounts,i);let o=!this.discoveredRecipes.has(e);return this.discoveredRecipes.add(e),o}static decrement(e,t){let o=e.get(t)??0;o<=1?e.delete(t):e.set(t,o-1)}};var k=d(require("fs"));var A=class s{constructor(e){this.filePath=e;if(k.existsSync(e))try{this.log=JSON.parse(k.readFileSync(e,"utf8"))}catch{this.log=[]}this.useCounts=s.countUses(this.log)}log=[];useCounts={};get counts(){return this.useCounts}record(e,t,o){let i=p.find(a=>a.command===e);this.log.push({hotkey:i?.capital_key??e,species:t,timestamp:new Date().toISOString(),file:o}),k.writeFileSync(this.filePath,JSON.stringify(this.log,null,2)),this.useCounts[e]=(this.useCounts[e]??0)+1}static countUses(e){let t=new Map(p.map(i=>[i.capital_key,i.command])),o={};for(let i of e){let a=t.get(i.hotkey)??i.hotkey;o[a]=(o[a]??0)+1}return o}};var b=d(require("fs")),O=class{constructor(e){this.filePath=e;if(b.existsSync(e))try{this.entries=JSON.parse(b.readFileSync(e,"utf8"))}catch{this.entries=[]}}entries=[];record(e,t){this.entries.push({view:e,event:t,timestamp:new Date().toISOString()}),b.writeFileSync(this.filePath,JSON.stringify(this.entries,null,2))}};var g=d(require("fs")),C=d(require("vscode")),ie=6e4,se=2e3,ne=2e3,re=/[\\/](\.git|__pycache__|node_modules|\.venv|venv)([\\/]|$)/,U=class{constructor(e){this.filePath=e;if(g.existsSync(e))try{this.entries=JSON.parse(g.readFileSync(e,"utf8"))}catch{this.entries=[]}this.disposables.push(C.workspace.onWillSaveTextDocument(o=>this.markSaved(o.document.uri)),C.workspace.onDidSaveTextDocument(o=>this.markSaved(o.uri)),C.workspace.onDidChangeTextDocument(o=>this.onEditorChange(o)));let t=C.workspace.createFileSystemWatcher("**/*");this.disposables.push(t,t.onDidChange(o=>this.onDiskChange(o)),t.onDidCreate(o=>this.onDiskChange(o)))}entries=[];lastSaved=new Map;disposables=[];writeTimer;markSaved(e){this.lastSaved.set(e.fsPath,Date.now())}onEditorChange(e){e.document.uri.scheme!=="file"||e.contentChanges.length===0||!e.document.isDirty&&e.reason===void 0||this.record(e.document.uri.fsPath,!1)}onDiskChange(e){if(e.scheme!=="file"||re.test(e.fsPath))return;let t=this.lastSaved.get(e.fsPath);if(!(t!==void 0&&Date.now()-t<se)){try{if(!g.statSync(e.fsPath).isFile())return}catch{return}this.record(e.fsPath,!0)}}record(e,t){let o=new Date,i=this.entries[this.entries.length-1];!t&&i&&!i.outsideEditor&&i.file===e&&o.getTime()-Date.parse(i.lastTimestamp)<ie?(i.lastTimestamp=o.toISOString(),i.changes+=1):this.entries.push({file:e,outsideEditor:t,timestamp:o.toISOString(),lastTimestamp:o.toISOString(),changes:1}),this.scheduleWrite()}scheduleWrite(){this.writeTimer||(this.writeTimer=setTimeout(()=>this.flush(),ne))}flush(){this.writeTimer&&(clearTimeout(this.writeTimer),this.writeTimer=void 0),g.writeFileSync(this.filePath,JSON.stringify(this.entries,null,2))}dispose(){this.flush(),this.disposables.forEach(e=>e.dispose())}};var _=0,l,W,E,I,N,M,B=n.workspace.getConfiguration("keycrop"),u=[];function J(){I.postMessage({action:"save_plants"})}function ae(s){if(_!==0){H(s,"None");return}let e=p.find(o=>o.command===s);if(e&&!e.active){H(s,"None");return}let t=l.growingPlant(s);t?(H(s,t.species),I.postMessage({action:"grow",key:t.key}),J()):(H(s,"None"),l.clearKey(s),Y(s),u.push(s),z(s))}function Y(s){let e=u.indexOf(s);e!==-1&&u.splice(e,1)}function z(s){n.window.showInformationMessage("\u{1F331} A new plant has sprouted in your greenhouse!"),I.postMessage({action:"choose_species",key:s,options:de(l.playerMoney),previouslyHarvested:l.hasHarvested(s)})}function ce(){for(;u.length>0;){let s=u[u.length-1];if(!l.growingPlant(s)){z(s);return}u.pop()}}function de(s){let e=(r,v)=>({species:r,label:D(r),description:h[r]?.description??"",price:h[r]?.price??0,isFree:R(r),locked:v}),t=r=>R(r)||s>=w(r),o=(r,v)=>w(r)-w(v),i=f.filter(t).sort(o),a=f.filter(r=>!t(r)).sort(o);return[...i.map(r=>e(r,!1)),...a.map(r=>e(r,!0))]}function H(s,e){W.record(s,e,n.window.activeTextEditor?.document.fileName??""),N.postMessage({action:"update_counts",counts:{...W.counts}})}function le(s){let e=s.globalStorageUri.fsPath;$.mkdirSync(e,{recursive:!0}),W=new A(T.join(e,"hotkeys.json")),E=new O(T.join(e,"plugin_data.json")),E.record("vscode","opened"),s.subscriptions.push(new U(T.join(e,"edits.json"))),l=new F(T.join(e,"plants.json")),l.load(),N=new S(s,()=>({...W.counts}),t=>E.record("instructions",t)),s.subscriptions.push(n.window.registerWebviewViewProvider(S.viewType,N)),_===0&&(I=new x(s,l),s.subscriptions.push(n.window.registerWebviewViewProvider(x.viewType,I,{webviewOptions:{retainContextWhenHidden:!0}})),M=new P(s,l),s.subscriptions.push(n.window.registerWebviewViewProvider(P.viewType,M,{webviewOptions:{retainContextWhenHidden:!0}}))),n.workspace.onDidChangeConfiguration(()=>{B=n.workspace.getConfiguration("keycrop")});for(let{command:t,commandId:o}of p)s.subscriptions.push(n.commands.registerCommand(o,()=>ae(t)))}function pe(){}var x=class extends y{constructor(t,o){super(t,i=>E.record("greenhouse",i));this.game=o}static viewType="greenhouse";onMessage(t){switch(t.type){case"init":if(_===0){this.game.load(),this.postMessage({action:"background",value:"dirt"});for(let o of this.game.allPlants)this.postMessage({action:"load",key:o.key,species:o.species,size:o.size,harvested:o.harvested,hotkey_uses:o.hotkey_uses})}else this.postMessage({action:"key-tracking-mode"});break;case"save_plants":{this.game.updateGrowth(t.content),this.game.save();break}case"harvested":{let o=this.game.harvest(t.key);o&&(this.game.save(),M.postMessage({action:"load_harvested",species:o.species,count:1}),o.alreadyOwned&&n.window.showInformationMessage(`\u2728 Your ${t.text.replace(/_/g," ")} plant has been harvested! \u2728`),o.completedAllSpecies&&(n.window.showInformationMessage("Achievement unlocked: you've grown one of every plant!"),M.postMessage({action:"achievement"})));break}case"select_species":{let{key:o,species:i}=t,a=this.game.playerMoney;this.game.plant(o,i),this.game.playerMoney!==a&&M.postMessage({action:"load_money",amount:this.game.playerMoney}),this.postMessage({action:"add",species:i,key:o}),this.game.save(),J(),Y(o),ce();break}case"locked_species_click":{let o=t.species,i=h[o];i&&n.window.showInformationMessage(`You need $${i.price} to unlock ${D(o)}.`);break}}}getHtmlContent(t){let o=t.asWebviewUri(n.Uri.joinPath(this.context.extensionUri,"dist/media","style.css")),i=t.asWebviewUri(n.Uri.joinPath(this.context.extensionUri,"dist/media","webview.js"));return`
+    `;
+  }
+};
+
+// src/media/plants.ts
+var PLANTS = {
+  bean: { price: 2, category: "vegetable", description: "A humble unassuming legume." },
+  tomato: { price: 2, category: "vegetable", description: "This crop has a wide variety of culinary uses." },
+  broccoli: { price: 2, category: "vegetable", description: "Nutritious" },
+  chili: { price: 2, category: "vegetable", description: "Spicy and flavorful." },
+  lettuce: { price: 2, category: "vegetable", description: "Great in salads" },
+  rhubarb: { price: 2, category: "vegetable", description: "The stalks are edible." },
+  ivy: { price: 25, category: "decorative", description: "A decorative ground cover." },
+  jacaranda_tree: { price: 25, category: "decorative", description: "A tree with purple leaves." },
+  raspberry: { price: 4, category: "fruit", description: "A sweet and tart fruit." },
+  strawberry: { price: 4, category: "fruit", description: "A sweet and juicy fruit." },
+  watermelon: { price: 4, category: "fruit", description: "Great with hotkeys in the summer." },
+  glowberry: { price: 50, category: "exotic", description: "Glowberries emit a soft bioluminescent hue." },
+  bulbino: { price: 50, category: "exotic", description: "A mysterious plant." },
+  poison_cabbage: { price: 50, category: "exotic", description: "Closely related to regular cabbage." },
+  neon_mould: { price: 50, category: "exotic", description: "Radioactive mould." }
+};
+var ALL_SPECIES = Object.keys(PLANTS);
+function toLabel(species) {
+  return species.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+function isFreePlant(species) {
+  const data = PLANTS[species];
+  return !data || data.category === "vegetable";
+}
+function plantingCost(species) {
+  return isFreePlant(species) ? 0 : PLANTS[species].price;
+}
+
+// src/gameState.ts
+var fs = __toESM(require("fs"));
+var path = __toESM(require("path"));
+var GameState = class _GameState {
+  constructor(filePath) {
+    this.filePath = filePath;
+  }
+  plants = [];
+  harvestedCounts = /* @__PURE__ */ new Map();
+  cookedFoodCounts = /* @__PURE__ */ new Map();
+  discoveredRecipes = /* @__PURE__ */ new Set();
+  /** Lifetime harvests per hotkey. Unlike plant entries, never cleared when a key is replanted. */
+  harvestsByKey = /* @__PURE__ */ new Map();
+  money = 0;
+  get playerMoney() {
+    return this.money;
+  }
+  get allPlants() {
+    return this.plants;
+  }
+  get harvested() {
+    return this.harvestedCounts;
+  }
+  get cooked() {
+    return this.cookedFoodCounts;
+  }
+  get discovered() {
+    return this.discoveredRecipes;
+  }
+  get keyHarvests() {
+    return this.harvestsByKey;
+  }
+  /** Whether this hotkey has ever been used to harvest a plant. */
+  hasHarvested(key) {
+    return this.harvestsByKey.has(key);
+  }
+  load() {
+    this.plants = [];
+    if (!fs.existsSync(this.filePath)) {
+      return;
+    }
+    try {
+      const saved = JSON.parse(fs.readFileSync(this.filePath, "utf8"));
+      const savedPlants = saved.plants ?? saved;
+      this.harvestedCounts = new Map(Object.entries(saved.harvestedCounts ?? {}));
+      this.cookedFoodCounts = new Map(Object.entries(saved.cookedFoodCounts ?? {}));
+      this.money = saved.playerMoney ?? 0;
+      this.harvestsByKey = new Map(Object.entries(saved.harvestsByKey ?? {}));
+      this.discoveredRecipes = /* @__PURE__ */ new Set([...saved.discoveredRecipes ?? [], ...this.cookedFoodCounts.keys()]);
+      const seen = /* @__PURE__ */ new Map();
+      for (const p of savedPlants) {
+        const existing = seen.get(p.key);
+        if (!existing || !p.harvested && existing.harvested) {
+          seen.set(p.key, { key: p.key, species: p.species, size: p.size, harvested: p.harvested, hotkey_uses: p.hotkey_uses });
+        }
+      }
+      this.plants = Array.from(seen.values());
+      for (const p of this.plants) {
+        if (p.harvested && !this.harvestsByKey.has(p.key)) {
+          this.harvestsByKey.set(p.key, 1);
+        }
+      }
+    } catch (e) {
+      console.error("Saved plants could not be loaded");
+      console.error(e);
+      this.plants = [];
+    }
+  }
+  save() {
+    fs.mkdirSync(path.dirname(this.filePath), { recursive: true });
+    fs.writeFileSync(this.filePath, JSON.stringify({
+      plants: this.plants,
+      harvestedCounts: Object.fromEntries(this.harvestedCounts),
+      cookedFoodCounts: Object.fromEntries(this.cookedFoodCounts),
+      discoveredRecipes: [...this.discoveredRecipes],
+      harvestsByKey: Object.fromEntries(this.harvestsByKey),
+      playerMoney: this.money
+    }));
+  }
+  /** The growing (not yet harvested) plant on this hotkey, if any. */
+  growingPlant(key) {
+    return this.plants.find((p) => p.key === key && !p.harvested);
+  }
+  /** Frees a hotkey so a new species can be planted on it. */
+  clearKey(key) {
+    this.plants = this.plants.filter((p) => p.key !== key);
+  }
+  /** Plants a new species on a hotkey, paying for it unless it's a free vegetable. */
+  plant(key, species) {
+    this.money -= plantingCost(species);
+    const plant = { key, species, size: "start", harvested: false, hotkey_uses: 1 };
+    this.plants.push(plant);
+    return plant;
+  }
+  /**
+   * Copies growth progress reported by the greenhouse webview. Never adds or removes
+   * plants: the extension decides which keys are assigned, and the webview can lag
+   * behind after a reload.
+   */
+  updateGrowth(snapshots) {
+    for (const snapshot of snapshots) {
+      const existing = this.plants.find((p) => p.key === snapshot.key);
+      if (existing) {
+        existing.size = snapshot.size;
+        existing.hotkey_uses = snapshot.hotkey_uses;
+      }
+    }
+  }
+  /** Moves a fully grown plant into the inventory. Undefined if nothing is growing on that key. */
+  harvest(key) {
+    const plant = this.growingPlant(key);
+    if (!plant) {
+      return void 0;
+    }
+    const alreadyOwned = this.harvestedCounts.has(plant.species);
+    const speciesBefore = this.harvestedCounts.size;
+    plant.harvested = true;
+    this.harvestsByKey.set(key, (this.harvestsByKey.get(key) ?? 0) + 1);
+    this.harvestedCounts.set(plant.species, (this.harvestedCounts.get(plant.species) ?? 0) + 1);
+    const completedAllSpecies = speciesBefore < ALL_SPECIES.length && this.harvestedCounts.size === ALL_SPECIES.length;
+    return { species: plant.species, alreadyOwned, completedAllSpecies };
+  }
+  sell(amount, species, recipeKey) {
+    this.money += amount;
+    if (species) {
+      _GameState.decrement(this.harvestedCounts, species);
+    } else if (recipeKey) {
+      _GameState.decrement(this.cookedFoodCounts, recipeKey);
+    }
+  }
+  /** Uses up the ingredients and adds the dish. Returns true the first time this recipe is made. */
+  cook(recipeKey, ingredients) {
+    this.cookedFoodCounts.set(recipeKey, (this.cookedFoodCounts.get(recipeKey) ?? 0) + 1);
+    for (const species of ingredients) {
+      _GameState.decrement(this.harvestedCounts, species);
+    }
+    const newlyDiscovered = !this.discoveredRecipes.has(recipeKey);
+    this.discoveredRecipes.add(recipeKey);
+    return newlyDiscovered;
+  }
+  static decrement(counts, key) {
+    const count = counts.get(key) ?? 0;
+    if (count <= 1) {
+      counts.delete(key);
+    } else {
+      counts.set(key, count - 1);
+    }
+  }
+};
+
+// src/hotkeyTracker.ts
+var fs2 = __toESM(require("fs"));
+var HotkeyTracker = class _HotkeyTracker {
+  constructor(filePath) {
+    this.filePath = filePath;
+    if (fs2.existsSync(filePath)) {
+      try {
+        this.log = JSON.parse(fs2.readFileSync(filePath, "utf8"));
+      } catch {
+        this.log = [];
+      }
+    }
+    this.useCounts = _HotkeyTracker.countUses(this.log);
+  }
+  log = [];
+  useCounts = {};
+  /** Lifetime uses keyed by KEY_MAP command. */
+  get counts() {
+    return this.useCounts;
+  }
+  record(command, species, file) {
+    const keyEntry = KEY_MAP.find((k) => k.command === command);
+    this.log.push({
+      hotkey: keyEntry?.capital_key ?? command,
+      species,
+      timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+      file
+    });
+    fs2.writeFileSync(this.filePath, JSON.stringify(this.log, null, 2));
+    this.useCounts[command] = (this.useCounts[command] ?? 0) + 1;
+  }
+  static countUses(log) {
+    const commandByHotkey = new Map(KEY_MAP.map((k) => [k.capital_key, k.command]));
+    const counts = {};
+    for (const entry of log) {
+      const command = commandByHotkey.get(entry.hotkey) ?? entry.hotkey;
+      counts[command] = (counts[command] ?? 0) + 1;
+    }
+    return counts;
+  }
+};
+
+// src/activityLog.ts
+var fs3 = __toESM(require("fs"));
+var ActivityLog = class {
+  constructor(filePath) {
+    this.filePath = filePath;
+    if (fs3.existsSync(filePath)) {
+      try {
+        this.entries = JSON.parse(fs3.readFileSync(filePath, "utf8"));
+      } catch {
+        this.entries = [];
+      }
+    }
+  }
+  entries = [];
+  record(view, event) {
+    this.entries.push({ view, event, timestamp: (/* @__PURE__ */ new Date()).toISOString() });
+    fs3.writeFileSync(this.filePath, JSON.stringify(this.entries, null, 2));
+  }
+};
+
+// src/editLog.ts
+var fs4 = __toESM(require("fs"));
+var vscode2 = __toESM(require("vscode"));
+var MERGE_WINDOW_MS = 6e4;
+var SAVE_ECHO_MS = 2e3;
+var WRITE_DELAY_MS = 2e3;
+var IGNORED_PATH = /[\\/](\.git|__pycache__|node_modules|\.venv|venv)([\\/]|$)/;
+var EditLog = class {
+  constructor(filePath) {
+    this.filePath = filePath;
+    if (fs4.existsSync(filePath)) {
+      try {
+        this.entries = JSON.parse(fs4.readFileSync(filePath, "utf8"));
+      } catch {
+        this.entries = [];
+      }
+    }
+    this.disposables.push(
+      vscode2.workspace.onWillSaveTextDocument((e) => this.markSaved(e.document.uri)),
+      vscode2.workspace.onDidSaveTextDocument((doc) => this.markSaved(doc.uri)),
+      vscode2.workspace.onDidChangeTextDocument((e) => this.onEditorChange(e))
+    );
+    const watcher = vscode2.workspace.createFileSystemWatcher("**/*");
+    this.disposables.push(
+      watcher,
+      watcher.onDidChange((uri) => this.onDiskChange(uri)),
+      watcher.onDidCreate((uri) => this.onDiskChange(uri))
+    );
+  }
+  entries = [];
+  lastSaved = /* @__PURE__ */ new Map();
+  disposables = [];
+  writeTimer;
+  markSaved(uri) {
+    this.lastSaved.set(uri.fsPath, Date.now());
+  }
+  onEditorChange(e) {
+    if (e.document.uri.scheme !== "file" || e.contentChanges.length === 0) {
+      return;
+    }
+    if (!e.document.isDirty && e.reason === void 0) {
+      return;
+    }
+    this.record(e.document.uri.fsPath, false);
+  }
+  onDiskChange(uri) {
+    if (uri.scheme !== "file" || IGNORED_PATH.test(uri.fsPath)) {
+      return;
+    }
+    const saved = this.lastSaved.get(uri.fsPath);
+    if (saved !== void 0 && Date.now() - saved < SAVE_ECHO_MS) {
+      return;
+    }
+    try {
+      if (!fs4.statSync(uri.fsPath).isFile()) {
+        return;
+      }
+    } catch {
+      return;
+    }
+    this.record(uri.fsPath, true);
+  }
+  record(file, outsideEditor) {
+    const now = /* @__PURE__ */ new Date();
+    const last = this.entries[this.entries.length - 1];
+    if (!outsideEditor && last && !last.outsideEditor && last.file === file && now.getTime() - Date.parse(last.lastTimestamp) < MERGE_WINDOW_MS) {
+      last.lastTimestamp = now.toISOString();
+      last.changes += 1;
+    } else {
+      this.entries.push({ file, outsideEditor, timestamp: now.toISOString(), lastTimestamp: now.toISOString(), changes: 1 });
+    }
+    this.scheduleWrite();
+  }
+  scheduleWrite() {
+    if (this.writeTimer) {
+      return;
+    }
+    this.writeTimer = setTimeout(() => this.flush(), WRITE_DELAY_MS);
+  }
+  flush() {
+    if (this.writeTimer) {
+      clearTimeout(this.writeTimer);
+      this.writeTimer = void 0;
+    }
+    fs4.writeFileSync(this.filePath, JSON.stringify(this.entries, null, 2));
+  }
+  dispose() {
+    this.flush();
+    this.disposables.forEach((d) => d.dispose());
+  }
+};
+
+// src/extension.ts
+var CURRENT_MODE = 0 /* GAME */;
+var game;
+var hotkeys;
+var activity;
+var greenhouse;
+var instructions;
+var inventory;
+var config = vscode3.workspace.getConfiguration("keycrop");
+var pendingKeys = [];
+function requestWebviewSave() {
+  greenhouse.postMessage({
+    action: "save_plants"
+  });
+}
+function growPlant(key) {
+  if (CURRENT_MODE !== 0 /* GAME */) {
+    logHotkeyUse(key, "None");
+    return;
+  }
+  const keyEntry = KEY_MAP.find((k) => k.command === key);
+  if (keyEntry && !keyEntry.active) {
+    logHotkeyUse(key, "None");
+    return;
+  }
+  const existingPlant = game.growingPlant(key);
+  if (existingPlant) {
+    logHotkeyUse(key, existingPlant.species);
+    greenhouse.postMessage({
+      action: "grow",
+      key: existingPlant.key
+    });
+    requestWebviewSave();
+  } else {
+    logHotkeyUse(key, "None");
+    game.clearKey(key);
+    removePendingKey(key);
+    pendingKeys.push(key);
+    showSpeciesPicker(key);
+  }
+}
+function removePendingKey(key) {
+  const index = pendingKeys.indexOf(key);
+  if (index !== -1) {
+    pendingKeys.splice(index, 1);
+  }
+}
+function showSpeciesPicker(key) {
+  vscode3.window.showInformationMessage("\u{1F331} A new plant has sprouted in your greenhouse!");
+  greenhouse.postMessage({
+    action: "choose_species",
+    key,
+    options: buildSpeciesOptions(game.playerMoney),
+    previouslyHarvested: game.hasHarvested(key)
+  });
+}
+function showNextPendingKey() {
+  while (pendingKeys.length > 0) {
+    const key = pendingKeys[pendingKeys.length - 1];
+    if (!game.growingPlant(key)) {
+      showSpeciesPicker(key);
+      return;
+    }
+    pendingKeys.pop();
+  }
+}
+function buildSpeciesOptions(playerMoney) {
+  const toOption = (s, locked2) => ({
+    species: s,
+    label: toLabel(s),
+    description: PLANTS[s]?.description ?? "",
+    price: PLANTS[s]?.price ?? 0,
+    isFree: isFreePlant(s),
+    locked: locked2
+  });
+  const isUnlocked = (s) => isFreePlant(s) || playerMoney >= plantingCost(s);
+  const byCost = (a, b) => plantingCost(a) - plantingCost(b);
+  const unlocked = ALL_SPECIES.filter(isUnlocked).sort(byCost);
+  const locked = ALL_SPECIES.filter((s) => !isUnlocked(s)).sort(byCost);
+  return [
+    ...unlocked.map((s) => toOption(s, false)),
+    ...locked.map((s) => toOption(s, true))
+  ];
+}
+function logHotkeyUse(key, species) {
+  hotkeys.record(key, species, vscode3.window.activeTextEditor?.document.fileName ?? "");
+  instructions.postMessage({ action: "update_counts", counts: { ...hotkeys.counts } });
+}
+function activate(context) {
+  const storageFolder = context.globalStorageUri.fsPath;
+  fs5.mkdirSync(storageFolder, { recursive: true });
+  hotkeys = new HotkeyTracker(path2.join(storageFolder, "hotkeys.json"));
+  activity = new ActivityLog(path2.join(storageFolder, "plugin_data.json"));
+  activity.record("vscode", "opened");
+  context.subscriptions.push(new EditLog(path2.join(storageFolder, "edits.json")));
+  game = new GameState(path2.join(storageFolder, "plants.json"));
+  game.load();
+  instructions = new InstructionsWebViewProvider(context, () => ({ ...hotkeys.counts }), (event) => activity.record("instructions", event));
+  context.subscriptions.push(vscode3.window.registerWebviewViewProvider(InstructionsWebViewProvider.viewType, instructions));
+  if (CURRENT_MODE === 0 /* GAME */) {
+    greenhouse = new GreenhouseWebViewProvider(context, game);
+    context.subscriptions.push(vscode3.window.registerWebviewViewProvider(GreenhouseWebViewProvider.viewType, greenhouse, { webviewOptions: { retainContextWhenHidden: true } }));
+    inventory = new InventoryWebViewProvider(context, game);
+    context.subscriptions.push(vscode3.window.registerWebviewViewProvider(InventoryWebViewProvider.viewType, inventory, { webviewOptions: { retainContextWhenHidden: true } }));
+  }
+  vscode3.workspace.onDidChangeConfiguration(() => {
+    config = vscode3.workspace.getConfiguration("keycrop");
+  });
+  for (const { command, commandId } of KEY_MAP) {
+    context.subscriptions.push(vscode3.commands.registerCommand(commandId, () => growPlant(command)));
+  }
+}
+function deactivate() {
+}
+var GreenhouseWebViewProvider = class extends BaseWebViewProvider {
+  constructor(context, game2) {
+    super(context, (event) => activity.record("greenhouse", event));
+    this.game = game2;
+  }
+  static viewType = "greenhouse";
+  onMessage(message) {
+    switch (message.type) {
+      case "init":
+        if (CURRENT_MODE === 0 /* GAME */) {
+          this.game.load();
+          this.postMessage({
+            action: "background",
+            value: "dirt"
+          });
+          for (const p of this.game.allPlants) {
+            this.postMessage({
+              action: "load",
+              key: p.key,
+              species: p.species,
+              size: p.size,
+              harvested: p.harvested,
+              hotkey_uses: p.hotkey_uses
+            });
+          }
+        } else {
+          this.postMessage({
+            action: "key-tracking-mode"
+          });
+        }
+        break;
+      case "save_plants": {
+        this.game.updateGrowth(message.content);
+        this.game.save();
+        break;
+      }
+      case "harvested": {
+        const harvest = this.game.harvest(message.key);
+        if (harvest) {
+          this.game.save();
+          inventory.postMessage({
+            action: "load_harvested",
+            species: harvest.species,
+            count: 1
+          });
+          if (harvest.alreadyOwned) {
+            vscode3.window.showInformationMessage(`\u2728 Your ${message.text.replace(/_/g, " ")} plant has been harvested! \u2728`);
+          }
+          if (harvest.completedAllSpecies) {
+            vscode3.window.showInformationMessage("Achievement unlocked: you've grown one of every plant!");
+            inventory.postMessage({ action: "achievement" });
+          }
+        }
+        break;
+      }
+      case "select_species": {
+        const { key, species } = message;
+        const moneyBefore = this.game.playerMoney;
+        this.game.plant(key, species);
+        if (this.game.playerMoney !== moneyBefore) {
+          inventory.postMessage({ action: "load_money", amount: this.game.playerMoney });
+        }
+        this.postMessage({ action: "add", species, key });
+        this.game.save();
+        requestWebviewSave();
+        removePendingKey(key);
+        showNextPendingKey();
+        break;
+      }
+      case "locked_species_click": {
+        const species = message.species;
+        const data = PLANTS[species];
+        if (data) {
+          vscode3.window.showInformationMessage(`You need $${data.price} to unlock ${toLabel(species)}.`);
+        }
+        break;
+      }
+    }
+  }
+  getHtmlContent(webview) {
+    const style = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media", "style.css"));
+    const webviewJS = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media", "webview.js"));
+    return `
         <!DOCTYPE html>
         <html lang="en">
         <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <link href="${o}" rel="stylesheet">
+          <link href="${style}" rel="stylesheet">
           <title>KeyCrop</title>
         </head>
         <body>
-          <div id="keycrop" background="${_===0?B.get("background"):"blackout"}">
+          <div id="keycrop" background="${CURRENT_MODE === 0 /* GAME */ ? config.get("background") : "blackout"}">
           </div>
-          ${_===0?'<div id="fence-strip"></div><div id="decoration-strip"></div>':""}
-          <script src="${i}"></script>
+          ${CURRENT_MODE === 0 /* GAME */ ? '<div id="fence-strip"></div><div id="decoration-strip"></div>' : ""}
+          <script src="${webviewJS}"></script>
         </body>
         </html>
-      `}},P=class extends y{constructor(t,o){super(t,i=>E.record("inventory",i));this.game=o}static viewType="inventory";onMessage(t){switch(t.type){case"init":_===0?(this.postMessage({action:"background",value:"inventory"}),this.game.harvested.forEach((o,i)=>{this.postMessage({action:"load_harvested",species:i,count:o})}),this.game.cooked.forEach((o,i)=>{this.postMessage({action:"load_cooked",recipeKey:i,count:o})}),this.postMessage({action:"load_collection",recipeKeys:[...this.game.discovered]}),this.postMessage({action:"load_money",amount:this.game.playerMoney})):this.postMessage({action:"key-tracking-mode"});break;case"sell":{this.game.sell(t.amount??0,t.species,t.recipeKey),this.game.save();break}case"cooked":{this.game.cook(t.recipeKey,t.species)&&this.postMessage({action:"load_collection",recipeKeys:[t.recipeKey]}),this.game.save();break}}}getHtmlContent(t){let o=t.asWebviewUri(n.Uri.joinPath(this.context.extensionUri,"dist/media","style.css")),i=t.asWebviewUri(n.Uri.joinPath(this.context.extensionUri,"dist/media","webview.js")),a=t.asWebviewUri(n.Uri.joinPath(this.context.extensionUri,"dist/media/pot","closed.png")),r=t.asWebviewUri(n.Uri.joinPath(this.context.extensionUri,"dist/media/pot","open.png")),v=t.asWebviewUri(n.Uri.joinPath(this.context.extensionUri,"dist/media/recipes/food"));return`
+      `;
+  }
+};
+var InventoryWebViewProvider = class extends BaseWebViewProvider {
+  constructor(context, game2) {
+    super(context, (event) => activity.record("inventory", event));
+    this.game = game2;
+  }
+  static viewType = "inventory";
+  onMessage(message) {
+    switch (message.type) {
+      case "init":
+        if (CURRENT_MODE === 0 /* GAME */) {
+          this.postMessage({
+            action: "background",
+            value: "inventory"
+          });
+          this.game.harvested.forEach((count, species) => {
+            this.postMessage({ action: "load_harvested", species, count });
+          });
+          this.game.cooked.forEach((count, recipeKey) => {
+            this.postMessage({ action: "load_cooked", recipeKey, count });
+          });
+          this.postMessage({ action: "load_collection", recipeKeys: [...this.game.discovered] });
+          this.postMessage({ action: "load_money", amount: this.game.playerMoney });
+        } else {
+          this.postMessage({
+            action: "key-tracking-mode"
+          });
+        }
+        break;
+      case "sell": {
+        this.game.sell(message.amount ?? 0, message.species, message.recipeKey);
+        this.game.save();
+        break;
+      }
+      case "cooked": {
+        if (this.game.cook(message.recipeKey, message.species)) {
+          this.postMessage({ action: "load_collection", recipeKeys: [message.recipeKey] });
+        }
+        this.game.save();
+        break;
+      }
+    }
+  }
+  getHtmlContent(webview) {
+    const style = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media", "style.css"));
+    const webviewJS = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media", "webview.js"));
+    const openPot = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media/pot", "closed.png"));
+    const closedPot = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media/pot", "open.png"));
+    const foodBase = webview.asWebviewUri(vscode3.Uri.joinPath(this.context.extensionUri, "dist/media/recipes/food"));
+    return `
         <!DOCTYPE html>
         <html lang="en">
         <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <link href="${o}" rel="stylesheet">
+          <link href="${style}" rel="stylesheet">
           <title>KeyCrop Inventory</title>
         </head>
         <body>
@@ -124,9 +849,9 @@
             <button id="collection-btn">Collection</button>
           </div>
           <div id="food-row" hidden></div>
-          <div id="inventory-bottom-right" data-food-base="${v}">
+          <div id="inventory-bottom-right" data-food-base="${foodBase}">
             <div id="inventory-pot-wrapper" class="inventory-pot-wrapper">
-              <img src="${a}" data-open-src="${a}" data-closed-src="${r}" class="inventory-pot" />
+              <img src="${openPot}" data-open-src="${openPot}" data-closed-src="${closedPot}" class="inventory-pot" />
               <span class="inventory-pot-overlay" hidden></span>
             </div>
             <button id="cook-btn" hidden>Cook</button>
@@ -134,7 +859,17 @@
               <div id="cook-progress-bar"></div>
             </div>
           </div>
-          <script src="${i}"></script>
+          <script src="${webviewJS}"></script>
         </body>
         </html>
-      `}};0&&(module.exports={GreenhouseWebViewProvider,InventoryWebViewProvider,activate,deactivate});
+      `;
+  }
+};
+// Annotate the CommonJS export names for ESM import in node:
+0 && (module.exports = {
+  GreenhouseWebViewProvider,
+  InventoryWebViewProvider,
+  activate,
+  deactivate
+});
+//# sourceMappingURL=extension.js.map
