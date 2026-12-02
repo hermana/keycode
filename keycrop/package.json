@@ -33,21 +33,8 @@
     "views": {
       "keycrop": [
         {
-          "id": "instructions",
-          "name": "Mappings",
-          "contextualTitle": "See instructions on how to grow plants!",
-          "type": "webview"
-        },
-        {
-          "id": "greenhouse",
-          "name": "Greenhouse",
-          "contextualTitle": "Use hotkeys to grow your crop!",
-          "type": "webview"
-        },
-        {
-          "id": "inventory",
-          "name": "Inventory",
-          "contextualTitle": "Collect all the plants to complete the game!",
+          "id": "keycrop.sidebar",
+          "name": "Keycrop",
           "type": "webview"
         }
       ]

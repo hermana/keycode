@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import type { ViewEvent } from './baseWebViewProvider';
+import type { ViewEvent } from './keycropSection';
 
 type ActivityEntry = { view: string; event: ViewEvent; timestamp: string };
 

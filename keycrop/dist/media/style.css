@@ -4,10 +4,43 @@ html, body {
 }
 
 body {
+  /* White text everywhere so it stands out against the art. Sections run in their own
+     frames, which don't get VS Code's theme colours, so this has to be set explicitly. */
+  color: #fff;
   height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  /* Vertical scrolling happens in each section's own scroll areas; anything too wide
+     for the sidebar can still be scrolled to sideways. */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Visible scrollbars everywhere, so it's obvious a section can scroll. Sections run in
+   their own frames and don't get VS Code's scrollbar styling, so it's defined here.
+   Bars only appear on elements whose content actually overflows. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 @keyframes confetti-fall {
@@ -37,7 +70,10 @@ body {
     width:100%;
     flex: 0 0 35%; /* plants get the top 35%; cooked food starts below that */
     min-height: 0;
-    overflow-y: auto;
+    overflow: auto;
+    /* Room for the count/price badges, which stick out 8px past each item's top and right edges. */
+    padding: 5px 8px 0 0;
+    box-sizing: border-box;
     position: relative;
   }
 
@@ -116,12 +152,7 @@ body {
 
 .table-scroll {
   flex: 1;
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.table-scroll::-webkit-scrollbar {
-  display: none;
+  overflow: auto;
 }
 
 .key-table {
@@ -188,7 +219,7 @@ body {
   font-size: 0.7rem;
   font-family: monospace;
   background: transparent;
-  color: var(--vscode-foreground, #ccc);
+  color: #fff;
   border: 1px solid rgba(255,255,255,0.25);
   cursor: pointer;
   border-radius: 2px;
@@ -208,7 +239,7 @@ body {
 #collection-detail {
   position: fixed;
   background: var(--vscode-editor-background, #1e1e1e);
-  color: var(--vscode-foreground, #cccccc);
+  color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 6px 10px;
   font-size: 0.8rem;
@@ -247,10 +278,10 @@ body {
 
 .harvested-plant {
   float: left;
-  margin-top:8px;
-  margin-bottom:14px;
-  width:64px;
-  height:64px;
+  margin-top:4px;
+  margin-bottom:10px;
+  width:40px;
+  height:40px;
   position: relative;
 }
 
@@ -261,11 +292,13 @@ body {
   align-content: flex-start;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  overflow: auto;
   gap: 4px;
-  padding: 8px 0 4px 0;
+  /* Top/right: room for the badges. Bottom: room to scroll the last row out from under
+     the money/Collection corner and the pot, which are pinned over this area. */
+  padding: 11px 8px 80px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 #food-row[hidden] {
@@ -274,9 +307,9 @@ body {
 
 .cooked-food {
   position: relative;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 14px;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
 }
 
 .cooked-food-img {
@@ -912,7 +945,7 @@ background: url(./vegetables/watermelon_large.png);
   display: flex;
   flex-direction: column;
   font-family: monospace;
-  color: var(--vscode-foreground, #ccc);
+  color: #fff;
   box-shadow: 0 8px 24px rgba(0,0,0,0.5);
 }
 
@@ -1004,21 +1037,21 @@ background: url(./vegetables/watermelon_large.png);
   font-family: monospace;
   font-size: 0.85rem;
   cursor: pointer;
-  color: var(--vscode-menu-foreground, #ccc);
+  color: #fff;
 }
 
 .context-menu-name {
   padding: 6px 14px;
   font-family: monospace;
   font-size: 0.8rem;
-  color: var(--vscode-foreground, #cccccc);
+  color: #fff;
   border-bottom: 1px solid var(--vscode-menu-border, rgba(255,255,255,0.2));
   margin-bottom: 4px;
 }
 
 .context-menu-option:hover {
   background: var(--vscode-menu-selectionBackground, rgba(255,255,255,0.1));
-  color: var(--vscode-menu-selectionForeground, #fff);
+  color: #fff;
 }
 
 body.collection-view #keycrop,
@@ -1039,7 +1072,7 @@ body.collection-view #collection-grid {
   gap: 8px;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  overflow: auto;
   padding: 8px 8px 80px 8px; /* bottom room so the money/button corner doesn't cover the last row */
 }
 

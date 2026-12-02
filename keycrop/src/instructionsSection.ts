@@ -1,11 +1,12 @@
 import * as vscode from 'vscode';
 import { KEY_MAP, HOTKEY_LEVELS } from './keyMap';
-import { BaseWebViewProvider, ViewEvent } from './baseWebViewProvider';
+import { KeycropSection, ViewEvent } from './keycropSection';
 import type { FromWebviewMessage } from './messages';
 
-export class InstructionsWebViewProvider extends BaseWebViewProvider {
+export class InstructionsSection extends KeycropSection {
 
-  public static readonly viewType = 'instructions';
+  public readonly id = 'instructions';
+  public readonly title = 'Mappings';
 
   constructor(
     context: vscode.ExtensionContext,
@@ -15,13 +16,13 @@ export class InstructionsWebViewProvider extends BaseWebViewProvider {
     super(context, onViewEvent);
   }
 
-  protected onMessage(message: FromWebviewMessage): void {
+  public onMessage(message: FromWebviewMessage): void {
     if (message.type === 'init') {
       this.postMessage({ action: 'update_counts', counts: this.getHotkeyCounts() });
     }
   }
 
-  protected getHtmlContent(webview: vscode.Webview): string {
+  public getHtmlContent(webview: vscode.Webview): string {
 
     const style = webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri, 'dist/media', 'style.css'));
 

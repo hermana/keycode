@@ -2,8 +2,9 @@ import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
 import { MODE } from './mode';
-import { InstructionsWebViewProvider } from './instructionsWebViewProvider';
-import { BaseWebViewProvider } from './baseWebViewProvider';
+import { InstructionsSection } from './instructionsSection';
+import { KeycropSection } from './keycropSection';
+import { KeycropSidebarProvider } from './keycropSidebar';
 import { PLANTS, ALL_SPECIES, toLabel, isFreePlant, plantingCost } from './media/plants';
 import { KEY_MAP } from './keyMap';
 import { GameState } from './gameState';
@@ -18,9 +19,9 @@ const CURRENT_MODE: MODE = MODE.GAME;
 let game: GameState;
 let hotkeys: HotkeyTracker;
 let activity: ActivityLog;
-let greenhouse: GreenhouseWebViewProvider;
-let instructions: InstructionsWebViewProvider;
-let inventory: InventoryWebViewProvider;
+let greenhouse: GreenhouseSection;
+let instructions: InstructionsSection;
+let inventory: InventorySection;
 let config = vscode.workspace.getConfiguration('keycrop');
 
 // Used to store stack of hotkeys waiting to be assigned to a plant
@@ -128,16 +129,20 @@ export function activate(context: vscode.ExtensionContext) {
   game = new GameState(path.join(storageFolder, 'plants.json'));
   game.load();
 
-  instructions = new InstructionsWebViewProvider(context, () => ({ ...hotkeys.counts }), (event) => activity.record('instructions', event));
-	context.subscriptions.push(vscode.window.registerWebviewViewProvider(InstructionsWebViewProvider.viewType, instructions));
+  instructions = new InstructionsSection(context, () => ({ ...hotkeys.counts }), (event) => activity.record('instructions', event));
+  const sections: KeycropSection[] = [instructions];
 
 	if (CURRENT_MODE === MODE.GAME) {
-		greenhouse = new GreenhouseWebViewProvider(context, game);
-		context.subscriptions.push(vscode.window.registerWebviewViewProvider(GreenhouseWebViewProvider.viewType, greenhouse, { webviewOptions: { retainContextWhenHidden: true } }));
-
-		inventory = new InventoryWebViewProvider(context, game);
-		context.subscriptions.push(vscode.window.registerWebviewViewProvider(InventoryWebViewProvider.viewType, inventory, { webviewOptions: { retainContextWhenHidden: true } }));
+		greenhouse = new GreenhouseSection(context, game);
+		inventory = new InventorySection(context, game);
+		sections.push(greenhouse, inventory);
 	}
+
+	context.subscriptions.push(vscode.window.registerWebviewViewProvider(
+		KeycropSidebarProvider.viewType,
+		new KeycropSidebarProvider(context, sections),
+		{ webviewOptions: { retainContextWhenHidden: true } }
+	));
 
 	vscode.workspace.onDidChangeConfiguration(() => {
 	  //Update config
@@ -153,15 +158,16 @@ export function activate(context: vscode.ExtensionContext) {
 // This method is called when your extension is deactivated
 export function deactivate() {}
 
-export class GreenhouseWebViewProvider extends BaseWebViewProvider {
+export class GreenhouseSection extends KeycropSection {
 
-    public static readonly viewType = 'greenhouse';
+    public readonly id = 'greenhouse';
+    public readonly title = 'Greenhouse';
 
     constructor(context: vscode.ExtensionContext, private readonly game: GameState) {
       super(context, (event) => activity.record('greenhouse', event));
     }
 
-    protected onMessage(message: FromWebviewMessage): void {
+    public onMessage(message: FromWebviewMessage): void {
       switch (message.type) {
         case 'init':
           if(CURRENT_MODE === MODE.GAME){
@@ -237,7 +243,7 @@ export class GreenhouseWebViewProvider extends BaseWebViewProvider {
       }
     }
 
-    protected getHtmlContent(webview: vscode.Webview): string {
+    public getHtmlContent(webview: vscode.Webview): string {
 
       const style = webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri, 'dist/media', 'style.css'));
       const webviewJS = webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri, 'dist/media', 'webview.js'));
@@ -262,15 +268,16 @@ export class GreenhouseWebViewProvider extends BaseWebViewProvider {
     }
   }
 
-export class InventoryWebViewProvider extends BaseWebViewProvider {
+export class InventorySection extends KeycropSection {
 
-  public static readonly viewType = "inventory";
+  public readonly id = 'inventory';
+  public readonly title = 'Inventory';
 
   constructor(context: vscode.ExtensionContext, private readonly game: GameState) {
     super(context, (event) => activity.record('inventory', event));
   }
 
-  protected onMessage(message: FromWebviewMessage): void {
+  public onMessage(message: FromWebviewMessage): void {
     switch (message.type) {
       case 'init':
         if(CURRENT_MODE === MODE.GAME){
@@ -309,7 +316,7 @@ export class InventoryWebViewProvider extends BaseWebViewProvider {
     }
   }
 
-  protected getHtmlContent(webview: vscode.Webview): string {
+  public getHtmlContent(webview: vscode.Webview): string {
 
       const style = webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri, 'dist/media', 'style.css'));
       const webviewJS = webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri, 'dist/media', 'webview.js'));

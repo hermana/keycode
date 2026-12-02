@@ -60,7 +60,8 @@ async function main() {
 
 	const webviewCtx = await esbuild.context({
 		entryPoints: [
-			'src/media/webview.ts'
+			'src/media/webview.ts',
+			'src/media/sidebar.ts'
 		],
 		bundle: true,
 		format: 'iife',
@@ -68,7 +69,7 @@ async function main() {
 		sourcemap: !production,
 		sourcesContent: false,
 		platform: 'browser',
-		outfile: 'dist/media/webview.js',
+		outdir: 'dist/media',
 		logLevel: 'silent',
 		plugins: [
 			esbuildProblemMatcherPlugin,
