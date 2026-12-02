@@ -36,14 +36,18 @@ The game needs custom keybindings to detect which hotkeys you use. Without them,
 
 Open the File Explorer sidebar. Three new views should now display: Keycrop Mappings, Keycrop Greenhouse, and Keycrop Inventory. Click on each view to expand it. 
 
+<p align="center">
+  <img src="images/outlined/file_explorer.png" width="291" alt="VSCode Explorer sidebar with the Keycrop Mappings, Keycrop Greenhouse, and Keycrop Inventory views">
+</p>
 
-SCREENSHOT
 
 ### Keycrop Mappings
 
 This view displays information about which hotkeys are being tracked by the plugin and the number of times they have been used since the plugin has been active.  
 
-SCREENSHOT
+<p align="center">
+  <img src="images/outlined/keycrop_mappings.png" width="518" alt="The Keycrop Mappings expanded view">
+</p>
 
 ### Keycrop Greenhouse
 
@@ -51,7 +55,9 @@ Whenever you use a hotkey that is not currently growing a plant in the greenhous
 
 Note that may need to adjust the size of the view in order to see your garden. 
 
-SCREENSHOT  
+<p align="center">
+  <img src="images/outlined/keycrop_greenhouse.png" width="520" alt="The Keycrop Greenhouse expanded view">
+</p>
 
 ### Keycrop Inventory
 
@@ -61,11 +67,15 @@ When you have harvested two or more plants, you can start making recipes. Click 
 
 Anything in your inventory can be sold for profit by clicking on the item and selecting `Sell`. More money unlocks more plant species in the greenhouse. Your current earnings are visible in the bottom left corner of the Inventory. 
 
-SCREENSHOT
+<p align="center">
+  <img src="images/outlined/keycrop_inventory.png" width="527" alt="The Keycrop Inventory expanded view">
+</p>
 
 Click on `Collection` to see which a log of which recipes you have already made. 
 
-SCREENSHOT
+<p align="center">
+  <img src="images/outlined/keycrop_collection.png" width="513" alt="The Keycrop Inventory expanded view, in Collection mode">
+</p>
 
 Note that you may need to adjust the size of the view in order to see everything in the Inventory.  
 

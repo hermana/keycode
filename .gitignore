@@ -5,3 +5,4 @@ node_modules/
 todos.txtkeycrop/dist/
 *.vsix
 todos.txt
+.claude
